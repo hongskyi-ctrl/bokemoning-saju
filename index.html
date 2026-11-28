@@ -482,6 +482,88 @@ const dayDetails = {
   }
 };
 const wealthDescription = window.wealthDescriptions[dayMaster];
+const wealthDetails = {
+  "甲": {
+    title: "갑목 - 성장과 발전을 추구하는 재물형",
+    tendency: "새로운 목표를 세우고 꾸준히 성장하는 모습을 상징합니다.",
+    strength: "추진력, 목표 설정, 장기적인 계획",
+    habit: "장기적인 경제 목표를 세우고 작은 단계부터 실천해 보세요.",
+    caution: "의욕이 앞서 감당하기 어려운 지출을 하지 않도록 주의하세요.",
+    advice: "큰 나무도 작은 씨앗에서 시작합니다. 꾸준함을 소중히 여기세요."
+  },
+  "乙": {
+    title: "을목 - 유연하게 기회를 찾는 재물형",
+    tendency: "변화하는 환경에 적응하고 다양한 가능성을 살피는 모습을 상징합니다.",
+    strength: "적응력, 정보 활용, 세심한 관리",
+    habit: "매달 수입과 지출을 점검하고 상황에 맞게 예산을 조정해 보세요.",
+    caution: "주변 사람의 권유에 따라 충동적으로 돈을 쓰지 않도록 주의하세요.",
+    advice: "작은 기회도 소중하게 살피는 지혜를 길러보세요."
+  },
+  "丙": {
+    title: "병화 - 열정과 활력을 상징하는 재물형",
+    tendency: "적극적인 활동과 새로운 도전을 중요하게 여기는 모습을 상징합니다.",
+    strength: "적극성, 표현력, 새로운 도전",
+    habit: "새로운 일을 시작하기 전에 예상 비용과 필요한 시간을 기록해 보세요.",
+    caution: "순간적인 기분이나 자신감으로 큰 지출을 결정하지 마세요.",
+    advice: "뜨거운 열정에 차분한 계획을 더해보세요."
+  },
+  "丁": {
+    title: "정화 - 섬세하게 관리하는 재물형",
+    tendency: "자신의 능력과 전문성을 차근차근 발전시키는 모습을 상징합니다.",
+    strength: "집중력, 세심함, 전문성",
+    habit: "작은 지출도 기록하고 자신의 역량을 키울 시간을 마련해 보세요.",
+    caution: "다른 사람을 배려하느라 자신의 경제적 여유를 잃지 않도록 하세요.",
+    advice: "작은 불빛도 꾸준히 밝히면 먼 길을 비출 수 있습니다."
+  },
+  "戊": {
+    title: "무토 - 차곡차곡 쌓아가는 재물형",
+    tendency: "안정적인 기반과 꾸준한 재산 관리를 중요하게 여기는 모습을 상징합니다.",
+    strength: "계획성, 꾸준함, 장기적인 안목",
+    habit: "수입과 지출을 기록하고 현실적인 저축 목표를 세워보세요.",
+    caution: "지나친 책임감으로 다른 사람의 경제적 부담까지 떠안지 않도록 하세요.",
+    advice: "작은 노력도 꾸준히 쌓이면 든든한 기반이 됩니다."
+  },
+  "己": {
+    title: "기토 - 알뜰하고 실속 있는 재물형",
+    tendency: "생활 속 작은 자원을 소중하게 관리하는 모습을 상징합니다.",
+    strength: "절약 정신, 현실감각, 꼼꼼함",
+    habit: "고정 지출과 불필요한 구독 서비스를 정기적으로 점검해 보세요.",
+    caution: "절약에만 집중해 자신에게 필요한 소비까지 지나치게 미루지 마세요.",
+    advice: "돈을 아끼는 것만큼 가치 있게 사용하는 것도 중요합니다."
+  },
+  "庚": {
+    title: "경금 - 분명한 기준을 세우는 재물형",
+    tendency: "원칙과 결단력을 바탕으로 경제생활을 관리하는 모습을 상징합니다.",
+    strength: "판단력, 실행력, 원칙적인 관리",
+    habit: "지출 기준을 정하고 중요한 계약은 내용을 충분히 확인해 보세요.",
+    caution: "확신이 들더라도 중요한 경제적 결정은 충분히 검토하세요.",
+    advice: "빠른 결정보다 충분히 검토한 결정이 더 든든할 수 있습니다."
+  },
+  "辛": {
+    title: "신금 - 정교하고 꼼꼼한 재물형",
+    tendency: "가치와 품질을 세심하게 비교하고 판단하는 모습을 상징합니다.",
+    strength: "분석력, 비교 능력, 세부 관리",
+    habit: "가격과 필요성을 비교하고 구매 전 충분히 생각하는 시간을 가져보세요.",
+    caution: "완벽한 선택을 찾느라 필요한 결정을 지나치게 미루지 마세요.",
+    advice: "겉으로 보이는 화려함보다 자신에게 필요한 가치를 찾아보세요."
+  },
+  "壬": {
+    title: "임수 - 넓은 가능성을 살피는 재물형",
+    tendency: "다양한 경험과 새로운 환경에 관심을 갖는 모습을 상징합니다.",
+    strength: "정보 탐색, 유연함, 넓은 시야",
+    habit: "새로운 경제 정보를 접할 때 출처와 신뢰성을 확인해 보세요.",
+    caution: "여러 가지 일을 동시에 시작해 비용이 커지지 않도록 주의하세요.",
+    advice: "넓은 바다에도 방향을 알려주는 나침반이 필요합니다."
+  },
+  "癸": {
+    title: "계수 - 신중하게 준비하는 재물형",
+    tendency: "깊이 생각하고 상황을 살피며 차분하게 준비하는 모습을 상징합니다.",
+    strength: "관찰력, 신중함, 정보 분석",
+    habit: "매달 경제생활을 돌아보고 실천 가능한 작은 목표를 정해 보세요.",
+    caution: "걱정과 고민만 반복하기보다 필요한 정보를 확인하고 행동하세요.",
+    advice: "작은 물방울이 모여 큰 흐름을 만들듯 작은 실천을 이어가세요."
+  }
+};
 const careerDescription = window.careerDescriptions[dayMaster];
 const loveDescription = window.loveDescriptions[dayMaster];
 const healthDescription = window.healthDescriptions[dayMaster];
@@ -579,7 +661,18 @@ dayDetails[dayMaster].advice +
 
 "</p></div><div class='result-section'><h3>💰 나의 재물운</h3><p>" +
 
-wealthDescription +
+"<strong>" + wealthDetails[dayMaster].title + "</strong>" +
+"<br><br><strong>💵 나의 재물 성향</strong><br>" +
+wealthDetails[dayMaster].tendency +
+"<br><br><strong>✨ 재물 관리의 강점</strong><br>" +
+wealthDetails[dayMaster].strength +
+"<br><br><strong>🌱 재물 관리에 도움이 되는 습관</strong><br>" +
+wealthDetails[dayMaster].habit +
+"<br><br><strong>⚠️ 주의하면 좋은 점</strong><br>" +
+wealthDetails[dayMaster].caution +
+"<br><br><strong>🍀 나를 위한 재물 한마디</strong><br>" +
+wealthDetails[dayMaster].advice +
+"<br><br><small>※ 전통 명리학의 상징을 활용한 참고용 풀이이며 실제 재산이나 미래 수익을 예측하지 않습니다.</small>" +
 
 "</p></div><div class='result-section'><h3>💼 나의 직업운</h3><p>" +
 
