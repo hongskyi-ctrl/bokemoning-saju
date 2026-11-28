@@ -385,6 +385,18 @@ const mainElements = Object.keys(elements).filter(
 );
 
 const mainElement = mainElements[0];
+const minCount = Math.min(...Object.values(elements));
+
+const weakElements = Object.keys(elements).filter(
+  name => elements[name] === minCount
+);
+const elementAdvice = {
+  "목": "자연 속 산책, 식물 가꾸기, 독서와 새로운 취미를 즐겨보세요.",
+  "화": "햇살 아래 산책하고, 즐거운 취미와 따뜻한 대화를 나눠보세요.",
+  "토": "규칙적인 생활과 식사, 주변 정리를 통해 안정감을 만들어 보세요.",
+  "금": "생활 공간을 정돈하고, 작은 목표를 세워 실천해 보세요.",
+  "수": "충분한 휴식과 명상, 조용히 생각을 정리하는 시간을 가져보세요."
+};
 const dayMaster = window.getDayMaster(saju);
 const dayDescription = window.dayMasterDescriptions[dayMaster];
 const wealthDescription = window.wealthDescriptions[dayMaster];
@@ -457,6 +469,15 @@ mainElements.map(name =>
   "<br><br><strong>[" + name + "]</strong><br>" +
   descriptions[name]
 ).join("") +
+"</p></div><div class='result-section'><h3>🌿 나에게 가장 적게 나타난 오행</h3><p>" +
+"<strong>" + weakElements.join(", ") + " (" + minCount + "개)</strong>" +
+weakElements.map(name =>
+  "<br><br><strong>[" + name + "]</strong><br>" +
+  descriptions[name] +
+  "<br><br><strong>🌱 생활 속 추천 활동</strong><br>" +
+  elementAdvice[name]
+).join("") +
+"<br><br><small>※ 오행의 단순 개수와 전통적 상징을 활용한 참고용 안내입니다.</small>" +
 
 "</p></div><div class='result-section'><h3>🌸 나의 일간 성향</h3><p>" +
 
