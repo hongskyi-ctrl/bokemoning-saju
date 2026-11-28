@@ -565,6 +565,98 @@ const wealthDetails = {
   }
 };
 const careerDescription = window.careerDescriptions[dayMaster];
+const careerDetails = {
+  "甲": {
+    title: "갑목 - 새로운 길을 개척하는 성장형",
+    tendency: "목표를 세우고 새로운 가능성을 향해 성장하는 모습을 상징합니다.",
+    strength: "추진력, 리더십, 기획력, 도전 정신",
+    environment: "자율적으로 목표를 설정하고 새로운 시도를 할 수 있는 환경",
+    fields: "교육, 기획, 경영, 연구, 프로젝트 관리",
+    caution: "자신의 방식만 고집하지 말고 동료의 의견에도 귀를 기울여 보세요.",
+    advice: "높이 자라는 나무처럼 자신만의 속도로 성장해 보세요."
+  },
+  "乙": {
+    title: "을목 - 사람과 사람을 연결하는 조화형",
+    tendency: "유연한 사고와 섬세한 소통을 통해 주변과 조화를 이루는 모습을 상징합니다.",
+    strength: "협동심, 적응력, 창의력, 소통 능력",
+    environment: "서로 협력하고 다양한 아이디어를 나눌 수 있는 환경",
+    fields: "디자인, 상담, 교육, 홍보, 서비스",
+    caution: "다른 사람의 요구에 맞추느라 자신의 의견을 잃지 않도록 하세요.",
+    advice: "부드러움은 세상을 움직이는 또 하나의 힘입니다."
+  },
+  "丙": {
+    title: "병화 - 열정으로 사람을 이끄는 활동형",
+    tendency: "밝은 에너지와 적극적인 표현으로 주변에 활력을 전하는 모습을 상징합니다.",
+    strength: "표현력, 친화력, 추진력, 적극성",
+    environment: "사람들과 활발하게 소통하고 자신의 역량을 표현할 수 있는 환경",
+    fields: "교육, 방송, 콘텐츠 제작, 홍보, 행사 기획",
+    caution: "새로운 일을 시작하는 열정만큼 마무리하는 과정도 중요하게 생각하세요.",
+    advice: "당신의 열정에 꾸준함이 더해지면 더 멀리 나아갈 수 있습니다."
+  },
+  "丁": {
+    title: "정화 - 섬세한 능력을 발휘하는 전문형",
+    tendency: "깊은 집중력과 따뜻한 감성을 바탕으로 자신의 능력을 발전시키는 모습을 상징합니다.",
+    strength: "집중력, 공감력, 통찰력, 섬세함",
+    environment: "전문성을 키우고 차분하게 몰입할 수 있는 환경",
+    fields: "상담, 예술, 교육, 연구, 글쓰기",
+    caution: "완벽하게 해내려는 부담을 줄이고 충분한 휴식도 챙겨보세요.",
+    advice: "작은 불빛처럼 당신만의 전문성을 꾸준히 밝혀보세요."
+  },
+  "戊": {
+    title: "무토 - 신뢰를 쌓아가는 안정형",
+    tendency: "책임감과 꾸준함을 바탕으로 맡은 역할을 성실하게 수행하는 모습을 상징합니다.",
+    strength: "책임감, 조직 관리, 인내심, 계획성",
+    environment: "역할과 목표가 분명하고 꾸준히 경험을 쌓을 수 있는 환경",
+    fields: "교육, 행정, 조직 관리, 상담, 복지, 시설 관리",
+    caution: "익숙한 방식에만 머무르지 말고 새로운 기술과 변화에도 관심을 가져보세요.",
+    advice: "지금까지 쌓아온 경험은 새로운 도전을 시작하는 든든한 자산입니다."
+  },
+  "己": {
+    title: "기토 - 작은 부분까지 살피는 실무형",
+    tendency: "세심한 관찰과 현실적인 판단으로 주변을 안정적으로 관리하는 모습을 상징합니다.",
+    strength: "꼼꼼함, 관리 능력, 배려심, 현실감각",
+    environment: "체계적인 업무와 세부적인 관리 능력을 발휘할 수 있는 환경",
+    fields: "회계, 사무, 보육, 복지, 운영 관리",
+    caution: "모든 일을 혼자 처리하려 하지 말고 필요한 도움을 요청해 보세요.",
+    advice: "눈에 띄지 않는 작은 노력도 조직을 움직이는 중요한 힘입니다."
+  },
+  "庚": {
+    title: "경금 - 원칙과 실행력을 갖춘 실천형",
+    tendency: "분명한 기준과 결단력을 바탕으로 문제를 해결하는 모습을 상징합니다.",
+    strength: "판단력, 실행력, 책임감, 문제 해결 능력",
+    environment: "목표와 책임이 명확하고 성과를 확인할 수 있는 환경",
+    fields: "기술, 행정, 법률, 품질 관리, 프로젝트 운영",
+    caution: "결과뿐 아니라 함께 일하는 사람들의 상황과 의견도 살펴보세요.",
+    advice: "강한 실행력에 유연한 소통이 더해지면 더욱 든든한 힘이 됩니다."
+  },
+  "辛": {
+    title: "신금 - 정교함과 완성도를 추구하는 분석형",
+    tendency: "세밀한 관찰과 정확한 판단으로 완성도를 높이는 모습을 상징합니다.",
+    strength: "분석력, 정확성, 미적 감각, 집중력",
+    environment: "세부적인 역량과 전문성을 충분히 발휘할 수 있는 환경",
+    fields: "디자인, 편집, 데이터 분석, 연구, 품질 관리",
+    caution: "완벽함을 추구하다가 업무의 속도와 균형을 놓치지 않도록 하세요.",
+    advice: "완벽하지 않아도 충분히 가치 있는 결과를 만들 수 있습니다."
+  },
+  "壬": {
+    title: "임수 - 넓은 세상을 탐색하는 창의형",
+    tendency: "다양한 경험과 새로운 정보를 연결해 가능성을 발견하는 모습을 상징합니다.",
+    strength: "창의력, 정보 활용, 적응력, 넓은 시야",
+    environment: "새로운 경험과 자유로운 사고를 존중하는 환경",
+    fields: "콘텐츠 기획, 무역, 관광, 연구, 정보기술",
+    caution: "여러 가지 가능성을 탐색하되 중요한 목표를 놓치지 않도록 하세요.",
+    advice: "넓은 바다를 항해하듯 자신만의 방향을 찾아보세요."
+  },
+  "癸": {
+    title: "계수 - 깊이 생각하고 준비하는 탐구형",
+    tendency: "조용한 관찰과 깊은 사고를 통해 문제의 본질을 살피는 모습을 상징합니다.",
+    strength: "관찰력, 분석력, 공감력, 신중함",
+    environment: "충분히 생각하고 탐구하며 자신의 능력을 발전시킬 수 있는 환경",
+    fields: "연구, 상담, 글쓰기, 데이터 분석, 교육",
+    caution: "생각과 준비에만 머무르지 말고 작은 실천부터 시작해 보세요.",
+    advice: "작은 물방울이 모여 큰 흐름을 만들듯 당신의 경험도 차곡차곡 쌓입니다."
+  }
+};
 const loveDescription = window.loveDescriptions[dayMaster];
 const healthDescription = window.healthDescriptions[dayMaster];
 
@@ -676,7 +768,20 @@ wealthDetails[dayMaster].advice +
 
 "</p></div><div class='result-section'><h3>💼 나의 직업운</h3><p>" +
 
-careerDescription +
+"<strong>" + careerDetails[dayMaster].title + "</strong>" +
+"<br><br><strong>🌿 나의 직업 성향</strong><br>" +
+careerDetails[dayMaster].tendency +
+"<br><br><strong>✨ 업무에서 발휘할 수 있는 강점</strong><br>" +
+careerDetails[dayMaster].strength +
+"<br><br><strong>🏢 어울리는 업무 환경</strong><br>" +
+careerDetails[dayMaster].environment +
+"<br><br><strong>📚 관심을 가져볼 만한 직업 분야</strong><br>" +
+careerDetails[dayMaster].fields +
+"<br><br><strong>🍀 보완하면 좋은 점</strong><br>" +
+careerDetails[dayMaster].caution +
+"<br><br><strong>💛 나를 위한 직업 한마디</strong><br>" +
+careerDetails[dayMaster].advice +
+"<br><br><small>※ 전통 명리학의 상징을 활용한 참고용 풀이이며 실제 직업 적성이나 성공을 보장하지 않습니다.</small>" +
 
 "</p></div><div class='result-section'><h3>💕 나의 애정운</h3><p>" +
 
