@@ -399,6 +399,88 @@ const elementAdvice = {
 };
 const dayMaster = window.getDayMaster(saju);
 const dayDescription = window.dayMasterDescriptions[dayMaster];
+const dayDetails = {
+  "甲": {
+    title: "갑목 - 큰 나무처럼 곧은 사람",
+    personality: "성장과 발전을 추구하며 자신의 신념을 중요하게 여기는 유형입니다.",
+    strength: "추진력, 리더십, 책임감, 정직함",
+    weakness: "자신의 기준만 고집하지 않고 다른 의견에도 귀를 기울여 보세요.",
+    relationship: "신뢰와 의리를 중요하게 여기며 진솔한 관계를 추구합니다.",
+    advice: "높이 자라는 것도 중요하지만 잠시 쉬어가는 시간도 필요합니다."
+  },
+  "乙": {
+    title: "을목 - 꽃처럼 부드럽고 유연한 사람",
+    personality: "섬세한 감각과 유연한 사고를 바탕으로 주변과 조화를 추구하는 유형입니다.",
+    strength: "적응력, 배려심, 섬세함, 창의력",
+    weakness: "다른 사람의 마음만 살피기보다 자신의 감정도 소중히 여겨보세요.",
+    relationship: "따뜻한 소통과 정서적인 교감을 중요하게 생각합니다.",
+    advice: "부드러움은 약함이 아니라 당신만의 강점입니다."
+  },
+  "丙": {
+    title: "병화 - 태양처럼 밝고 따뜻한 사람",
+    personality: "활발한 표현과 긍정적인 에너지를 상징하는 유형입니다.",
+    strength: "열정, 표현력, 친화력, 적극성",
+    weakness: "서두르기보다 충분히 생각하고 행동하는 여유를 가져보세요.",
+    relationship: "솔직하고 활기찬 소통을 통해 사람들과 가까워지는 유형입니다.",
+    advice: "모든 순간에 밝게 빛나야 하는 것은 아닙니다."
+  },
+  "丁": {
+    title: "정화 - 촛불처럼 은은하게 빛나는 사람",
+    personality: "섬세한 감성과 따뜻한 마음, 깊은 집중력을 상징합니다.",
+    strength: "공감력, 집중력, 통찰력, 세심함",
+    weakness: "마음속에 쌓아두기보다 자신의 감정을 표현해 보세요.",
+    relationship: "넓은 관계보다 깊이 있는 관계를 소중하게 여기는 유형입니다.",
+    advice: "다른 사람을 비추는 만큼 자신에게도 따뜻한 빛을 비춰주세요."
+  },
+  "戊": {
+    title: "무토 - 큰 산처럼 든든한 사람",
+    personality: "안정과 신뢰를 중요하게 여기며 묵묵히 자신의 역할을 다하는 유형입니다.",
+    strength: "책임감, 인내심, 꾸준함, 신뢰감",
+    weakness: "혼자 모든 것을 감당하려 하지 말고 변화도 받아들여 보세요.",
+    relationship: "한번 맺은 인연을 소중하게 여기며 깊고 오래가는 관계를 추구합니다.",
+    advice: "모든 짐을 혼자 짊어질 필요는 없습니다. 당신도 쉬어갈 수 있습니다."
+  },
+  "己": {
+    title: "기토 - 비옥한 땅처럼 포근한 사람",
+    personality: "주변을 세심하게 살피며 실질적인 도움을 주는 모습을 상징합니다.",
+    strength: "배려심, 성실함, 현실감각, 포용력",
+    weakness: "다른 사람을 돌보는 만큼 자신의 필요도 살펴보세요.",
+    relationship: "편안하고 안정적인 관계 속에서 신뢰를 쌓아가는 유형입니다.",
+    advice: "당신의 마음에도 충분한 휴식과 영양이 필요합니다."
+  },
+  "庚": {
+    title: "경금 - 단단한 쇠처럼 강인한 사람",
+    personality: "분명한 기준과 결단력, 실천력을 상징하는 유형입니다.",
+    strength: "결단력, 실행력, 정의감, 독립심",
+    weakness: "옳고 그름을 판단하기 전에 상대의 상황도 살펴보세요.",
+    relationship: "솔직함과 약속을 중요하게 여기며 믿음직한 관계를 추구합니다.",
+    advice: "강인함 속에 부드러움이 더해지면 더욱 깊은 힘이 됩니다."
+  },
+  "辛": {
+    title: "신금 - 보석처럼 섬세하게 빛나는 사람",
+    personality: "섬세한 감각과 정교함, 자신만의 기준을 상징합니다.",
+    strength: "분석력, 관찰력, 미적 감각, 꼼꼼함",
+    weakness: "완벽함을 추구하기보다 작은 실수도 너그럽게 받아들여 보세요.",
+    relationship: "예의와 존중을 중요하게 여기며 신중하게 관계를 맺는 유형입니다.",
+    advice: "완벽하지 않은 순간에도 당신의 가치는 변하지 않습니다."
+  },
+  "壬": {
+    title: "임수 - 넓은 바다처럼 자유로운 사람",
+    personality: "넓은 시야와 유연한 사고, 새로운 가능성을 상징합니다.",
+    strength: "적응력, 상상력, 통찰력, 포용력",
+    weakness: "여러 가능성 중 하나를 선택하고 꾸준히 실천해 보세요.",
+    relationship: "자유로운 소통과 서로의 개성을 존중하는 관계를 추구합니다.",
+    advice: "넓은 세상을 향해 나아가되 자신만의 방향도 잊지 마세요."
+  },
+  "癸": {
+    title: "계수 - 이슬처럼 맑고 섬세한 사람",
+    personality: "깊은 생각과 섬세한 감수성, 조용한 지혜를 상징합니다.",
+    strength: "직관력, 관찰력, 공감력, 사고력",
+    weakness: "생각에만 머무르지 말고 작은 행동부터 시작해 보세요.",
+    relationship: "서로의 마음을 이해하고 존중하는 관계를 소중하게 여기는 유형입니다.",
+    advice: "작은 물방울도 모이면 큰 흐름을 만들 수 있습니다."
+  }
+};
 const wealthDescription = window.wealthDescriptions[dayMaster];
 const careerDescription = window.careerDescriptions[dayMaster];
 const loveDescription = window.loveDescriptions[dayMaster];
@@ -481,8 +563,19 @@ weakElements.map(name =>
 
 "</p></div><div class='result-section'><h3>🌸 나의 일간 성향</h3><p>" +
 
-"일간: " + dayMaster +
-"<br>" + dayDescription +
+"<strong>일간: " + dayMaster + " (" + pillarNames[dayMaster] + ")</strong>" +
+"<br><br><strong>" + dayDetails[dayMaster].title + "</strong>" +
+"<br><br><strong>🌿 기본 성향</strong><br>" +
+dayDetails[dayMaster].personality +
+"<br><br><strong>✨ 나의 강점</strong><br>" +
+dayDetails[dayMaster].strength +
+"<br><br><strong>🍃 보완하면 좋은 점</strong><br>" +
+dayDetails[dayMaster].weakness +
+"<br><br><strong>🤝 인간관계 성향</strong><br>" +
+dayDetails[dayMaster].relationship +
+"<br><br><strong>💛 나를 위한 한마디</strong><br>" +
+dayDetails[dayMaster].advice +
+"<br><br><small>※ 전통 명리학의 일간 상징을 활용한 참고용 해석입니다.</small>" +
 
 "</p></div><div class='result-section'><h3>💰 나의 재물운</h3><p>" +
 
