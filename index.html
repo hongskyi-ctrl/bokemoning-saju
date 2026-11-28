@@ -124,6 +124,125 @@
 .card button[onclick="testInput()"]:hover {
   background-color: #8b642e;
 }
+.saju-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.saju-pillar {
+  text-align: center;
+  min-width: 0;
+}
+
+.pillar-label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8b642e;
+  margin-bottom: 10px;
+}
+
+.pillar-char {
+  background-color: #f8efdf;
+  border: 1px solid #e4cda5;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #493b2b;
+  padding: 12px 0;
+  margin-bottom: 8px;
+}
+/* 목(木) */
+.pillar-char[data-char="甲"],
+.pillar-char[data-char="乙"],
+.pillar-char[data-char="寅"],
+.pillar-char[data-char="卯"] {
+  background-color: #dcebd5;
+  border-color: #a5c49a;
+}
+
+/* 화(火) */
+.pillar-char[data-char="丙"],
+.pillar-char[data-char="丁"],
+.pillar-char[data-char="巳"],
+.pillar-char[data-char="午"] {
+  background-color: #f9dcd5;
+  border-color: #e5a49a;
+}
+
+/* 토(土) */
+.pillar-char[data-char="戊"],
+.pillar-char[data-char="己"],
+.pillar-char[data-char="辰"],
+.pillar-char[data-char="戌"],
+.pillar-char[data-char="丑"],
+.pillar-char[data-char="未"] {
+  background-color: #f3e3c0;
+  border-color: #d5b36c;
+}
+
+/* 금(金) */
+.pillar-char[data-char="庚"],
+.pillar-char[data-char="辛"],
+.pillar-char[data-char="申"],
+.pillar-char[data-char="酉"] {
+  background-color: #e9e9e9;
+  border-color: #bcbcbc;
+}
+
+/* 수(水) */
+.pillar-char[data-char="壬"],
+.pillar-char[data-char="癸"],
+.pillar-char[data-char="亥"],
+.pillar-char[data-char="子"] {
+  background-color: #dceaf7;
+  border-color: #9dbddd;
+}
+.pillar-name {
+  font-size: 14px;
+  font-weight: normal;
+  color: #594733;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.element-legend {
+  border-top: 1px solid #e4cda5;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.legend-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #8b642e;
+  margin-bottom: 12px;
+}
+
+.legend-items {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legend-items span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #594733;
+}
+
+.legend-items i {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #cfc5b5;
+  box-sizing: border-box;
+}
 
   </style>
 </head>
@@ -259,15 +378,44 @@ for (const name of ["목", "화", "토", "금", "수"]) {
   chart.appendChild(bar);
 }
 const descriptions = window.elementDescriptions;
-const mainElement = Object.keys(elements).reduce((a, b) =>
-  elements[a] >= elements[b] ? a : b
+const maxCount = Math.max(...Object.values(elements));
+
+const mainElements = Object.keys(elements).filter(
+  name => elements[name] === maxCount
 );
+
+const mainElement = mainElements[0];
 const dayMaster = window.getDayMaster(saju);
 const dayDescription = window.dayMasterDescriptions[dayMaster];
 const wealthDescription = window.wealthDescriptions[dayMaster];
 const careerDescription = window.careerDescriptions[dayMaster];
 const loveDescription = window.loveDescriptions[dayMaster];
 const healthDescription = window.healthDescriptions[dayMaster];
+
+const pillarNames = {
+  "甲": "갑목",
+  "乙": "을목",
+  "丙": "병화",
+  "丁": "정화",
+  "戊": "무토",
+  "己": "기토",
+  "庚": "경금",
+  "辛": "신금",
+  "壬": "임수",
+  "癸": "계수",
+  "子": "자수",
+  "丑": "축토",
+  "寅": "인목",
+  "卯": "묘목",
+  "辰": "진토",
+  "巳": "사화",
+  "午": "오화",
+  "未": "미토",
+  "申": "신금",
+  "酉": "유금",
+  "戌": "술토",
+  "亥": "해수"
+};
 
 
 result.innerHTML =
@@ -276,22 +424,39 @@ result.innerHTML =
 
 
 
-"<div class='result-section'><h3>🌸 나의 사주팔자</h3><p>" +
+"<div class='result-section'><h3>🌸 나의 사주팔자</h3>" +
+"<div class='saju-grid'>" +
+[["시주", saju.time], ["일주", saju.day], ["월주", saju.month], ["연주", saju.year]].map(([label, pillar]) =>
+  "<div class='saju-pillar'>" +
+  "<div class='pillar-label'>" + label + "</div>" +
+ "<div class='pillar-char' data-char='" + pillar[0] + "'>" + pillar[0] + "<div class='pillar-name'>" + (pillarNames[pillar[0]] || "") + "</div></div>" +
+"<div class='pillar-char' data-char='" + pillar[1] + "'>" + pillar[1] + "<div class='pillar-name'>" + (pillarNames[pillar[1]] || "") + "</div></div>" +
+  "</div>"
+).join("") +
+"</div>" +
+"<div class='element-legend'>" +
+"<div class='legend-title'>오행 색상 안내</div>" +
+"<div class='legend-items'>" +
+"<span><i style='background:#dcebd5'></i>목(木)</span>" +
+"<span><i style='background:#f9dcd5'></i>화(火)</span>" +
+"<span><i style='background:#f3e3c0'></i>토(土)</span>" +
+"<span><i style='background:#e9e9e9'></i>금(金)</span>" +
+"<span><i style='background:#dceaf7'></i>수(水)</span>" +
+"</div></div></div>" +
+"<div class='result-section'><h3>🌿 나의 오행 분석</h3><p>" +
 
-    "연주: " + saju.year +
-    " / 월주: " + saju.month +
-    " / 일주: " + saju.day +
-    " / 시주: " + saju.time +
-
-"</p></div><div class='result-section'><h3>🌿 나의 오행 분석</h3><p>" +
 
 "목(木): " + elements["목"] + "개" +
 "<br>화(火): " + elements["화"] + "개" +
 "<br>토(土): " + elements["토"] + "개" +
 "<br>금(金): " + elements["금"] + "개" +
 "<br>수(水): " + elements["수"] + "개" +
-"<br><br>가장 많이 나타난 오행: " + mainElement +
-"<br>" + descriptions[mainElement] +
+"<br><br><strong>가장 많이 나타난 오행: " +
+mainElements.join(", ") + "</strong>" +
+mainElements.map(name =>
+  "<br><br><strong>[" + name + "]</strong><br>" +
+  descriptions[name]
+).join("") +
 
 "</p></div><div class='result-section'><h3>🌸 나의 일간 성향</h3><p>" +
 
