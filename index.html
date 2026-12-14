@@ -153,6 +153,11 @@
   padding: 12px 0;
   margin-bottom: 8px;
 }
+.pillar-char[data-char="?"] {
+    background-color: #f2f2f2;
+    border-color: #d5d5d5;
+    color: #888888;
+}
 /* 목(木) */
 .pillar-char[data-char="甲"],
 .pillar-char[data-char="乙"],
@@ -316,7 +321,15 @@
     minuteSelect.appendChild(option);
   }
 </script>
-  
+  <label for="birthGender">⑥ 대운 계산 기준</label>
+<select id="birthGender">
+  <option value="">선택 안 함</option>
+  <option value="1">남성</option>
+  <option value="0">여성</option>
+</select>
+<p style="font-size:12px; color:#8b642e; text-align:center;">
+  전통 명리학의 대운 계산에 사용됩니다.
+</p>
     <button onclick="testInput()">☀️ 무료 사주풀이 보기</button>
 
     <div id="result" style="white-space: pre-line; line-height: 1.9; background-color: #fff8ec; padding: 20px; border-radius: 15px; margin-top: 25px;"></div>
@@ -348,7 +361,10 @@ const saju = window.calculateSaju(
     hourValue === "" ? null : Number(hourValue),
     minuteValue,
     calendarType,
-    isLeap
+    isLeap,
+document.getElementById("birthGender").value === ""
+  ? null
+  : Number(document.getElementById("birthGender").value)
 );
 const elements = window.countElements(saju);
 const chart = document.getElementById("elementChart");
@@ -865,6 +881,7 @@ const healthDetails = {
 };
 
 const pillarNames = {
+      "?": "미상",
   "甲": "갑목",
   "乙": "을목",
   "丙": "병화",
@@ -889,7 +906,37 @@ const pillarNames = {
   "亥": "해수"
 };
 
+let daYunHTML = "";
 
+if (saju.daYun) {
+  const dy = saju.daYun;
+
+  daYunHTML =
+    "<div class='result-section'>" +
+    "<h3>🔮 나의 10년 대운</h3>" +
+    "<p><strong>대운 진행 방향:</strong> " +
+    (dy.forward ? "순행" : "역행") +
+    "<br><strong>출생 후 대운 시작:</strong> " +
+    dy.startYear + "년 " +
+    dy.startMonth + "개월 " +
+    dy.startDay + "일</p>" +
+    "<table style='width:100%; border-collapse:collapse; text-align:center; font-size:14px;'>" +
+    "<tr style='background:#f5e8d2;'>" +
+    "<th style='padding:10px;'>나이</th>" +
+    "<th>기간</th>" +
+    "<th>대운</th></tr>" +
+    dy.periods.map(d =>
+      "<tr style='border-bottom:1px solid #eadcc5;'>" +
+      "<td style='padding:10px 4px;'>" +
+      d.startAge + "~" + d.endAge + "세</td>" +
+      "<td>" + d.startYear + "~" + d.endYear + "</td>" +
+      "<td style='font-size:18px; font-weight:bold; color:#8b642e;'>" +
+      d.ganZhi + "</td></tr>"
+    ).join("") +
+    "</table>" +
+    "<p style='font-size:12px; color:#777;'>※ 나이는 라이브러리의 대운 나이 기준입니다. 전통 명리학의 참고용 풀이이며 미래를 확정적으로 예측하지 않습니다.</p>" +
+    "</div>";
+}
 result.innerHTML =
 
 "<div style='white-space: normal'>" +
@@ -898,7 +945,7 @@ result.innerHTML =
 
 "<div class='result-section'><h3>🌸 나의 사주팔자</h3>" +
 "<div class='saju-grid'>" +
-[["시주", saju.time], ["일주", saju.day], ["월주", saju.month], ["연주", saju.year]].map(([label, pillar]) =>
+[["시주", saju.time === "출생 시간 미상" ? "??" : saju.time], ["일주", saju.day], ["월주", saju.month], ["연주", saju.year]].map(([label, pillar]) =>
   "<div class='saju-pillar'>" +
   "<div class='pillar-label'>" + label + "</div>" +
  "<div class='pillar-char' data-char='" + pillar[0] + "'>" + pillar[0] + "<div class='pillar-name'>" + (pillarNames[pillar[0]] || "") + "</div></div>" +
@@ -1023,7 +1070,9 @@ healthDetails[dayMaster].advice +
 "<br><br><strong>💛 나를 위한 건강 한마디</strong><br>" +
 healthDetails[dayMaster].message +
 "<br><br><small>※ 전통 명리학의 상징을 활용한 일반적인 자기 돌봄 안내입니다. 사주로 실제 건강 상태나 질병을 판단할 수 없습니다. 운동과 생활 습관은 개인의 건강 상태에 맞게 조절하고, 건강에 이상이 있다면 의료 전문가와 상담하세요.</small>" +
-"</p></div></div>";
+"</p></div>" +
+daYunHTML +
+"</div>";
     } catch (error) {
    console.error(error);
    result.textContent = "오류: " + error.message;
