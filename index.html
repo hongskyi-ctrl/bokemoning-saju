@@ -926,12 +926,31 @@ if (saju.daYun) {
     "<th>기간</th>" +
     "<th>대운</th></tr>" +
     dy.periods.map(d =>
-      "<tr style='border-bottom:1px solid #eadcc5;'>" +
+      "<tr style='border-bottom:1px solid #eadcc5;" +
+(new Date().getFullYear() >= d.startYear &&
+new Date().getFullYear() <= d.endYear
+? "background-color:#fff0cc;" : "") +
+"'>" +
       "<td style='padding:10px 4px;'>" +
-      d.startAge + "~" + d.endAge + "세</td>" +
+       d.startAge + "~" + d.endAge + "세" +
+(new Date().getFullYear() >= d.startYear &&
+new Date().getFullYear() <= d.endYear
+? "<div style='font-size:11px; font-weight:bold; color:#ae843e;'>☀️ 현재 대운(연도 기준)</div>"
+: "") +
+"</td>" +
       "<td>" + d.startYear + "~" + d.endYear + "</td>" +
       "<td style='font-size:18px; font-weight:bold; color:#8b642e;'>" +
-      d.ganZhi + "</td></tr>"
+       d.ganZhi +
+"<div style='font-size:13px; font-weight:normal; color:#8b642e;'>" +
+d.ganZhi.split("").map(c => ({
+  "甲":"갑", "乙":"을", "丙":"병", "丁":"정",
+  "戊":"무", "己":"기", "庚":"경", "辛":"신",
+  "壬":"임", "癸":"계",
+  "子":"자", "丑":"축", "寅":"인", "卯":"묘",
+  "辰":"진", "巳":"사", "午":"오", "未":"미",
+  "申":"신", "酉":"유", "戌":"술", "亥":"해"
+}[c] || c)).join("") +
+"</div></td></tr>"
     ).join("") +
     "</table>" +
     "<p style='font-size:12px; color:#777;'>※ 나이는 라이브러리의 대운 나이 기준입니다. 전통 명리학의 참고용 풀이이며 미래를 확정적으로 예측하지 않습니다.</p>" +
