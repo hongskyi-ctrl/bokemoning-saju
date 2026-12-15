@@ -11759,7 +11759,7 @@
           minute: date.getUTCMinutes()
         };
       }
-      function calculateSaju(year, month, day, hour, minute = 0, calendarType = "solar", isLeap = false) {
+      function calculateSaju(year, month, day, hour, minute = 0, calendarType = "solar", isLeap = false, gender = null) {
         const solarBirth = calendarType === "lunar" ? Lunar.fromYmd(year, isLeap ? -month : month, day).getSolar() : Solar.fromYmd(year, month, day);
         const birthDate = {
           year: solarBirth.getYear(),
@@ -11782,11 +11782,29 @@
           0
         );
         const eightChar = solar.getLunar().getEightChar();
+        let daYun = null;
+        if ((gender === 1 || gender === 0) && hour !== null) {
+          const yun = eightChar.getYun(gender);
+          daYun = {
+            forward: yun.isForward(),
+            startYear: yun.getStartYear(),
+            startMonth: yun.getStartMonth(),
+            startDay: yun.getStartDay(),
+            periods: yun.getDaYun().filter((d) => d.getGanZhi()).map((d) => ({
+              startAge: d.getStartAge(),
+              endAge: d.getEndAge(),
+              startYear: d.getStartYear(),
+              endYear: d.getEndYear(),
+              ganZhi: d.getGanZhi()
+            }))
+          };
+        }
         return {
           year: eightChar.getYear(),
           month: eightChar.getMonth(),
           day: eightChar.getDay(),
-          time: hour === null ? "\uCD9C\uC0DD \uC2DC\uAC04 \uBBF8\uC0C1" : eightChar.getTime()
+          time: hour === null ? "\uCD9C\uC0DD \uC2DC\uAC04 \uBBF8\uC0C1" : eightChar.getTime(),
+          daYun
         };
       }
       window.calculateSaju = calculateSaju;
