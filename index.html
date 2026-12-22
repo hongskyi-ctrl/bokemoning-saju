@@ -955,6 +955,143 @@ d.ganZhi.split("").map(c => ({
     "</table>" +
     "<p style='font-size:12px; color:#777;'>※ 나이는 라이브러리의 대운 나이 기준입니다. 전통 명리학의 참고용 풀이이며 미래를 확정적으로 예측하지 않습니다.</p>" +
     "</div>";
+    const currentYear = new Date().getFullYear();
+
+const currentDaYun = dy.periods.find(d =>
+  currentYear >= d.startYear &&
+  currentYear <= d.endYear
+);
+
+if (currentDaYun) {
+  const stemElements = {
+    "甲":"목", "乙":"목",
+    "丙":"화", "丁":"화",
+    "戊":"토", "己":"토",
+    "庚":"금", "辛":"금",
+    "壬":"수", "癸":"수"
+  };
+
+  const myElement = stemElements[saju.day[0]];
+  const luckElement = stemElements[currentDaYun.ganZhi[0]];
+
+  const cycle = ["목", "화", "토", "금", "수"];
+  const myIndex = cycle.indexOf(myElement);
+  const luckIndex = cycle.indexOf(luckElement);
+
+  let relation = "";
+
+  if (myIndex >= 0 && luckIndex >= 0) {
+    if (myIndex === luckIndex) {
+      relation = "비겁";
+    } else if ((myIndex + 1) % 5 === luckIndex) {
+      relation = "식상";
+    } else if ((myIndex + 2) % 5 === luckIndex) {
+      relation = "재성";
+    } else if ((luckIndex + 2) % 5 === myIndex) {
+      relation = "관성";
+    } else if ((luckIndex + 1) % 5 === myIndex) {
+      relation = "인성";
+    }
+  }
+  const luckDetails = {
+  "비겁": {
+    flow: "자립심과 자신감, 자신의 역량을 돌아보는 시기입니다.",
+    money: "경쟁적인 소비보다 안정적인 자산 관리에 집중하세요.",
+    work: "자신의 강점을 살리고 독립적인 역량을 키워보세요.",
+    love: "자기주장과 상대방에 대한 배려의 균형이 중요합니다.",
+    advice: "다른 사람과 비교하기보다 자신만의 속도로 성장하세요."
+  },
+  "식상": {
+    flow: "표현력과 창의성, 새로운 활동에 주목하는 시기입니다.",
+    money: "자신의 재능을 활용할 수 있는 경제활동을 탐색해 보세요.",
+    work: "새로운 아이디어와 경험을 적극적으로 활용하세요.",
+    love: "솔직한 표현과 따뜻한 소통을 중요하게 생각하세요.",
+    advice: "생각에만 머무르지 말고 작은 실천부터 시작하세요."
+  },
+  "재성": {
+    flow: "현실적인 목표와 경제활동에 주목하는 시기입니다.",
+    money: "수입과 지출을 점검하고 장기적인 계획을 세워보세요.",
+    work: "실질적인 성과와 꾸준한 실행력을 중요하게 생각하세요.",
+    love: "현실적인 문제도 함께 의논하며 신뢰를 쌓아보세요.",
+    advice: "눈앞의 이익보다 지속 가능한 성장을 선택하세요."
+  },
+  "관성": {
+    flow: "책임감과 사회적 역할을 돌아보는 시기입니다.",
+    money: "무리한 욕심보다 체계적인 재정 관리에 집중하세요.",
+    work: "전문성과 책임감을 키우고 신뢰를 쌓아보세요.",
+    love: "서로의 책임과 개인적인 자유를 존중하세요.",
+    advice: "모든 책임을 혼자 짊어지지 않도록 하세요."
+  },
+  "인성": {
+    flow: "배움과 내면의 성장, 새로운 지식에 주목하는 시기입니다.",
+    money: "충동적인 소비보다 미래를 위한 준비를 생각하세요.",
+    work: "공부와 자격증, 전문 지식을 쌓는 데 관심을 가져보세요.",
+    love: "주변 사람들의 조언과 따뜻한 마음을 소중히 여기세요.",
+    advice: "충분히 배우되 배운 것을 실천하는 것도 중요합니다."
+  }
+};
+const detail = luckDetails[relation];
+
+if (detail) {
+  daYunHTML += `
+    <div style="background:#fffaf0;
+      border:1px solid #eadcc5;
+      border-radius:16px;
+      padding:18px;
+      margin-top:16px;
+      line-height:1.8;
+      text-align:left;">
+
+      <h3 style="color:#ae843e; margin-top:0;">
+        ☀️ 나의 현재 대운 풀이
+      </h3>
+
+      <div style="background:#fff0cc;
+        border-radius:10px;
+        padding:12px;
+        text-align:center;">
+        <strong style="font-size:22px; color:#8b642e;">
+          ${currentDaYun.ganZhi} 대운
+        </strong>
+        <br>
+        ${currentDaYun.startAge}~${currentDaYun.endAge}세
+        <br>
+        ${currentDaYun.startYear}~${currentDaYun.endYear}년
+        <br>
+        <strong>대운의 천간 관계: ${relation}</strong>
+      </div>
+
+      <h4 style="color:#8b642e;">🌿 전반적인 운의 흐름</h4>
+      <p>${detail.flow}</p>
+
+      <h4 style="color:#8b642e;">💰 재물운</h4>
+      <p>${detail.money}</p>
+
+      <h4 style="color:#8b642e;">💼 직업운</h4>
+      <p>${detail.work}</p>
+
+      <h4 style="color:#8b642e;">💕 인간관계운</h4>
+      <p>${detail.love}</p>
+
+      <div style="background:#f5e8d2;
+        border-radius:10px;
+        padding:14px;
+        margin-top:16px;">
+        <strong>🍀 나를 위한 조언</strong>
+        <p>${detail.advice}</p>
+      </div>
+
+      <p style="font-size:12px; color:#777;">
+        ※ 현재 대운은 연도 기준이며,
+        일간과 대운 천간의 오행 관계를 활용한
+        전통 명리학의 참고용 해석입니다.
+        미래를 확정적으로 예측하지 않습니다.
+      </p>
+
+    </div>
+  `;
+}
+}
 }
 result.innerHTML =
 
