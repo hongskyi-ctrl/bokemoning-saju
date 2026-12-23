@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>복오는아침 | 무료 사주풀이</title>
+  <title>복오는아침 | 무료 사주·신년운세·궁합</title>
   <style>
     body {
       font-family: "Malgun Gothic", sans-serif;
@@ -288,32 +288,107 @@
     .annual-hero strong {font-size:19px}
   }
 
+/* 2027 통합 업데이트: responsive layout, accessible controls and print. */
+* {box-sizing:border-box}
+html {scroll-padding-top:12px}
+body {font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:16px;line-height:1.65}
+.card {width:100%;max-width:760px;padding:28px}
+.card h1 {letter-spacing:-.05em}
+.card h2 {line-height:1.5}
+.form-stack {max-width:520px}
+.card .form-stack input,.card .form-stack select,.card .feature-form input,.card .feature-form select,.card .feature-controls select,.card .feature-controls input {font-size:16px;min-height:48px;min-width:0;max-width:none;width:100%;margin:0;padding:10px 12px;color:#44382c}
+.card .feature-form input,.card .feature-controls input {background:#fffdf8;border:1.5px solid #d8bd89;border-radius:10px;font-family:inherit}
+.feature-form,.feature-controls {display:grid;gap:9px;margin:12px 0}
+.feature-form label,.feature-controls label {display:block;font-size:14px;font-weight:700;color:#5e4729}
+.feature-form .input-row,.feature-controls .input-row {align-items:start}
+.feature-form button,.feature-controls button,.result-actions button {font-family:inherit;min-height:46px;font-size:15px;font-weight:700;margin:0;line-height:1.35;padding:11px 12px}
+.feature-form button {width:100%;margin-top:4px}
+.feature-controls .minor-button,.result-actions button {background:#fffdf8;border:1px solid #c6a06b;color:#76521f}
+.result-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.result-actions .primary-action {background:#865c27;color:#fff;border:1px solid #865c27}
+.action-panel {padding:12px;margin:10px 0;background:#fffdf8;border:1px solid #ead6b6;border-radius:12px;text-align:left}
+.action-panel h3 {margin:0;font-size:16px;color:#795521}
+.action-panel label {display:flex;gap:8px;align-items:center;font-size:13px}
+.action-panel input[type=checkbox] {margin:0;min-width:20px;min-height:20px;accent-color:#865c27}
+.action-status {min-height:1.4em;font-size:13px;color:#5d4c36;margin:5px 0 0}
+.result-nav {gap:6px}
+.result-nav a {padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.feature-result {overflow-wrap:anywhere}
+.month-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+.month-grid button {border:1px solid #d8bd89;min-width:0;color:#785320;background:#fffdf8;padding:9px 2px;min-height:44px;margin:0;font-size:14px;border-radius:9px}
+.month-grid button[aria-pressed=true] {background:#865c27;color:white;border-color:#865c27}
+.feature-result h4 {margin:12px 0 4px;color:#795521}
+.annual-hero strong {overflow-wrap:anywhere}
+.annual-hero span {overflow-wrap:anywhere}
+.pair-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.pair-tile {text-align:center;background:#f5e8d2;border:1px solid #e5cfa7;border-radius:12px;padding:12px 5px}
+.pair-tile strong {display:block;font-size:26px;color:#795521}
+.pair-tile span {font-size:13px}
+.version-label {font-size:12px;color:#75654f}
+#result {overflow-wrap:anywhere}
+#result table {width:100%;table-layout:fixed}
+#result td,#result th {overflow-wrap:anywhere;word-break:normal}
+#precisionSection ul {padding-left:21px;margin:8px 0}
+#precisionSection li {margin:6px 0;font-size:14px}
+#precisionSection a {color:#75501d}
+:focus-visible {outline:3px solid #b68b42;outline-offset:2px}
+@media(max-width:560px){
+ body {padding:10px 6px;font-size:15px}
+ .card {padding:17px 11px;border-radius:18px}
+ .card h1 {font-size:29px}
+ .card h2 {font-size:18px}
+ .card h1+p,.card h2+p {font-size:14px}
+ .form-stack {margin:18px auto}
+ #result {padding:6px!important;margin-top:14px!important}
+ .result-section {padding:13px 10px;margin:12px 0}
+ .result-section h3 {font-size:18px}
+ .result-section p {font-size:15px}
+ .month-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .saju-grid {gap:5px}
+ .pillar-char {font-size:24px}
+ .pillar-name,.pillar-label {font-size:12px}
+ .annual-hero {padding:12px 8px}
+ .annual-hero strong {font-size:18px}
+ .result-nav a {font-size:13px;padding:7px 10px}
+ .lunar-row {grid-template-columns:1.4fr 1fr 1fr;gap:5px}
+ .card .form-stack input,.card .form-stack select,.card .feature-form input,.card .feature-form select,.card .feature-controls input {padding:8px}
+ #result table td,#result table th {padding:5px 3px!important;font-size:12px}
+}
+@media(max-width:350px){.result-actions {grid-template-columns:1fr}.month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print {
+ body {background:white;padding:0;font-size:11pt;color:#111}
+ .card {max-width:none;width:100%;padding:0;box-shadow:none}
+ #birthForm,.result-nav,.action-panel,.feature-form,.feature-controls,.month-grid,.version-label,.input-summary:not(.print-birth) {display:none!important}
+ #result {padding:0!important;background:white!important;margin:0!important}
+ .result-section {box-shadow:none;break-inside:avoid;border-color:#ccc}
+ .feature-result:empty {display:none}
+ .annual-hero,.pair-tile,.pillar-char {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+
+/* Same year/month/day controls for both calendars, with stable layout. */
+.date-fields {display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:end;min-width:0}
+.date-fields > div {min-width:0}
+.form-stack .date-sub-label,.feature-form .date-sub-label {font-size:12px;font-weight:600;margin:2px 0 5px;color:#76634a}
+.date-fields input,.date-fields select {min-width:0;width:100%;max-width:none}
+.date-hint {min-height:2.4em;background:#fff6e5;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+.card select:disabled {color:#807767;background:#f4f1eb;opacity:1}
+@media(max-width:380px){
+ .date-fields {grid-template-columns:1.3fr 1fr 1fr;gap:5px}
+ .card .date-fields input,.card .date-fields select {padding:7px 5px;font-size:16px}
+}
   </style>
 </head>
 <body>
   <div class="card">
     <h1>☀️ 복오는아침</h1>
     <h2>나의 사주, 나의 운명을 읽다</h2>
-    <p>생년월일과 태어난 시간을 입력하고 나만의 사주풀이를 만나보세요.</p>
+    <p>사주팔자부터 신년운세, 월별 운세, 오늘의 운세, 궁합까지 무료로 만나보세요.</p>
 
     <form class="form-stack" id="birthForm">
       <label for="calendarType">① 양력 / 음력</label>
       <select id="calendarType"><option value="solar">양력</option><option value="lunar">음력</option></select>
-      <div id="solarFields">
-        <label for="birthDate">② 생년월일</label>
-        <input type="date" id="birthDate" min="1900-01-01" required>
-      </div>
-      <div id="lunarFields" hidden>
-        <label for="lunarYear">② 음력 생년월일</label>
-        <div class="lunar-row">
-          <input id="lunarYear" type="number" min="1900" placeholder="연도" aria-label="음력 출생 연도" disabled>
-          <select id="lunarMonth" aria-label="음력 출생 월" disabled></select>
-          <select id="lunarDay" aria-label="음력 출생 일" disabled></select>
-        </div>
-        <label for="leapMonth">③ 윤달 여부</label>
-        <select id="leapMonth" disabled><option value="false">평달 (윤달 아님)</option><option value="true">윤달</option></select>
-        <p class="fine-print">한국 음력으로 입력해 주세요. 음력 2월 30일도 실제 있는 날짜라면 선택할 수 있습니다.</p>
-      </div>
+      <div id="birthDateFields"></div>
       <label for="birthPlace">④ 태어난 지역</label>
       <select id="birthPlace">
         <option value="">한국 표준시 (지역 보정 안 함)</option>
@@ -361,14 +436,238 @@
   <option value="0">여성</option>
 </select>
       <p class="fine-print">전통적인 대운의 순행·역행 계산에 사용됩니다. 성별·시간을 모르면 대운은 표시되지 않습니다.</p>
-      <button type="submit" id="calculateButton">☀️ 무료 사주·신년운세 보기</button>
-      <p class="fine-print">회원가입 없이 이용할 수 있으며, 입력한 정보로 웹브라우저 안에서 계산합니다. 사주는 전통적 상징에 따른 참고용 풀이입니다.</p>
+      <button type="submit" id="calculateButton">☀️ 무료 사주·운세 보기</button>
+      <p class="fine-print">회원가입 없이 이용할 수 있으며, 출생 정보는 웹브라우저 안에서만 계산합니다. 사주는 전통적 상징에 따른 참고용 풀이입니다.</p><p class="version-label">2027 통합 업데이트 · 음력·모바일 호환 개선</p>
     </form>
     <div id="result" role="region" aria-label="사주풀이 결과" tabindex="-1" hidden style="white-space: pre-line; line-height: 1.9; background-color: #fff8ec; padding: 20px; border-radius: 15px; margin-top: 25px;"></div>
    <div id="chartSection" hidden><h3 style="text-align:center; margin-top:25px; color:#8b642e; font-size:20px;">🌈 오행 균형 그래프</h3><div id="elementChart"></div></div>
   </div>
 
   <script>
+// A single, identical date-entry layout for solar and lunar dates.
+function dateFieldsMarkup(prefix, partner=false) {
+ const name=partner?"상대방 ":"";
+ const lead=partner?"":"② ",lead2=partner?"":"③ ";
+ const months='<option value="">월 선택</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'월</option>').join("");
+ return '<label for="'+prefix+'Year">'+lead+name+'생년월일</label>'+
+ '<div class="date-fields"><div><label class="date-sub-label" for="'+prefix+'Year">출생 연도</label><input id="'+prefix+'Year" type="number" inputmode="numeric" min="1900" step="1" placeholder="예: 1975" required></div>'+
+ '<div><label class="date-sub-label" for="'+prefix+'Month">월</label><select id="'+prefix+'Month" required>'+months+'</select></div>'+
+ '<div><label class="date-sub-label" for="'+prefix+'Day">일</label><select id="'+prefix+'Day" required><option value="">일 선택</option></select></div></div>'+
+ '<label for="'+prefix+'Leap">'+lead2+'윤달 여부</label><select id="'+prefix+'Leap" disabled><option value="false">양력 (해당 없음)</option><option value="true" disabled>윤달</option></select>'+
+ '<p id="'+prefix+'DateHint" class="fine-print date-hint" aria-live="polite"></p>';
+}
+function configureDateFields(root,prefix,calendarId) {
+ const q=id=>root.querySelector("#"+id);
+ const calendar=q(calendarId),y=q(prefix+"Year"),m=q(prefix+"Month"),d=q(prefix+"Day"),leap=q(prefix+"Leap"),hint=q(prefix+"DateHint");
+ const today=window.todayKorea();
+ y.max=today.slice(0,4);
+ let dayCount=-1,lastCalendar=null;
+ function sync() {
+  const lunar=calendar.value==="lunar";
+  const year=Number(y.value),month=Number(m.value);
+  const validYear=Number.isInteger(year)&&year>=1900&&year<=Number(y.max),validMonth=Number.isInteger(month)&&month>=1&&month<=12;
+  if(lastCalendar!==null&&lastCalendar!==calendar.value){leap.value="false";}
+  lastCalendar=calendar.value;
+  const leapAvailable=lunar&&validYear&&validMonth&&window.lunarMonthDays(year,month,true)>0;
+  if(!leapAvailable)leap.value="false";
+  leap.disabled=!leapAvailable;
+  leap.options[0].textContent=lunar?"평달 (윤달 아님)":"양력 (해당 없음)";
+  leap.options[1].disabled=!leapAvailable;
+  let maxDays=lunar?30:31;
+  if(validYear&&validMonth){
+   maxDays=lunar?window.lunarMonthDays(year,month,leap.value==="true"):new Date(Date.UTC(year,month,0)).getUTCDate();
+  }
+  if(!Number.isInteger(maxDays)||maxDays<1)maxDays=0;
+  if(maxDays!==dayCount){
+   const old=d.value;
+   d.innerHTML='<option value="">일 선택</option>'+Array.from({length:maxDays},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'일</option>').join("");
+   d.value=old&&Number(old)<=maxDays?old:"";
+   dayCount=maxDays;
+  }
+  if(!validYear||!validMonth||!d.value){
+   hint.textContent=lunar?(leapAvailable?"선택한 달에는 윤달이 있습니다. 평달·윤달을 확인해 주세요.":"음력 생년월일을 입력하세요. 윤달이 있는 달만 윤달 선택이 가능합니다."):"양력 생년월일을 연도·월·일 순서로 입력하세요.";
+   return;
+  }
+  try{
+   const date=lunar?window.convertKoreanLunar(year,month,Number(d.value),leap.value==="true"):year+"-"+String(month).padStart(2,"0")+"-"+String(d.value).padStart(2,"0");
+   hint.textContent=(lunar?"양력으로 환산한 생년월일: ":"선택한 양력 생년월일: ")+date+(date>today?" (미래 날짜는 입력할 수 없습니다.)":"");
+  }catch(e){hint.textContent=e.message||"날짜를 확인해 주세요.";}
+ }
+ for(const e of [calendar,y,m,d,leap]){e.addEventListener("input",sync);e.addEventListener("change",sync);}
+ sync();
+ return {sync,read(){
+  if(!y.value||!m.value||!d.value)throw new Error("생년월일의 연도, 월, 일을 모두 입력해 주세요.");
+  return {year:Number(y.value),month:Number(m.value),day:Number(d.value),calendarType:calendar.value,isLeap:calendar.value==="lunar"&&leap.value==="true"};
+ }};
+}
+
+// Monthly and daily readings use calculated heavenly stems rather than random text.
+const SHORT_THEMES=[
+ {month:"나의 기준과 관계의 균형",day:"내 페이스를 지키는 하루",flow:"내가 원하는 방향을 확인하고 함께 하는 일의 역할을 정해 보세요.",money:"남의 소비와 비교하지 말고 내 예산부터 살펴보세요.",work:"작은 목표를 스스로 정하고 필요한 도움을 요청해 보세요.",love:"내 의견을 말하면서도 상대의 선택을 존중해 보세요.",action:"오늘 꼭 할 일 한 가지를 먼저 끝내 보세요."},
+ {month:"표현과 결실을 위한 작은 시도",day:"마음을 표현하는 하루",flow:"머릿속에 있던 생각을 글이나 행동으로 구체화하는 주제입니다.",money:"새로운 활동에 드는 비용과 시간을 먼저 확인해 보세요.",work:"아이디어를 작게 실험하고 결과를 기록해 보세요.",love:"고마웠던 일을 구체적인 말로 전해 보세요.",action:"미루던 아이디어를 10분 동안 실행해 보세요."},
+ {month:"생활의 기반을 다지는 시간",day:"실속과 정리를 챙기는 하루",flow:"일상의 자원과 현실적인 목표를 점검하는 주제로 삼아 보세요.",money:"필요한 지출인지 한 번 더 확인하고 기록해 보세요.",work:"일의 순서와 기간을 구체적으로 정리해 보세요.",love:"함께 쓸 시간과 생활 계획을 편하게 이야기해 보세요.",action:"작은 정리나 예산 확인을 하나 실천해 보세요."},
+ {month:"약속과 책임을 정돈하는 시간",day:"신뢰를 쌓는 하루",flow:"약속, 역할, 개인적인 경계에 관심을 기울여 보세요.",money:"구매나 계약 조건을 꼼꼼히 읽고 여유 있게 결정하세요.",work:"우선순위를 세우고 중요한 약속부터 확인해 보세요.",love:"상대에게 기대하는 것을 솔직하고 부드럽게 말해 보세요.",action:"미뤄 둔 약속 하나를 확인하세요."},
+ {month:"배움과 마음의 여유를 채우는 시간",day:"나를 재충전하는 하루",flow:"새로운 지식을 얻고 마음을 정리하는 여유를 마련해 보세요.",money:"필요한 지출과 선택적인 지출을 나누어 보세요.",work:"배운 것을 짧게 기록하고 필요한 것을 질문해 보세요.",love:"서두르지 않고 상대의 이야기를 듣는 시간을 가져보세요.",action:"좋아하는 책이나 음악으로 잠시 쉬어 보세요."}
+];
+const DAILY_ACTIONS={비견:"나를 위한 작은 목표를 정해 보세요.",겁재:"협업에서 서로의 역할을 한 번 더 확인하세요.",식신:"좋아하는 일을 꾸준히 이어갈 시간을 확보해 보세요.",상관:"새로운 관점은 부드러운 말에 담아 전해 보세요.",편재:"가능성을 살펴보되 중요한 판단은 충분히 확인하세요.",정재:"기록하고 정리하는 작은 습관에 집중해 보세요.",편관:"부담스러운 일은 순서를 나누어 처리해 보세요.",정관:"작은 약속부터 지키며 마음의 여유를 가지세요.",편인:"궁금했던 주제를 찾아보고 생각을 정리해 보세요.",정인:"도움을 주고받으며 편안한 시간을 만들어 보세요."};
+const termNames=["소한","입춘","경칩","청명","입하","망종","소서","입추","백로","한로","입동","대설"];
+const koreanPillar=gz=>ANNUAL_KO[ANNUAL_STEMS.indexOf(gz[0])]+BRANCH_KO[ANNUAL_BRANCHES.indexOf(gz[1])];
+const featureSection=(id,title)=>{
+ const s=document.createElement("section");s.id=id;s.className="result-section annual-section";s.innerHTML="<h3>"+title+"</h3>";return s;
+};
+function periodReading(saju,gz,kind,label,extra="") {
+ const reading=luckRelation(saju.day[0],gz[0]);
+ const t=SHORT_THEMES[ANNUAL_THEMES.indexOf(reading.theme)];
+ const daily=kind==="day";
+ const rows=[["🌿 전반적인 흐름",t.flow],["💰 재물·생활",t.money],["💼 일과 배움",t.work],["💕 관계",t.love]];
+ return '<div class="annual-hero"><span>'+label+' · '+koreanPillar(gz)+' ('+gz+')</span><strong>'+(daily?t.day:t.month)+'</strong><span>일간 '+reading.myElement+' · '+(daily?'일진':'월운')+' 천간 '+reading.luckElement+' · '+reading.star+'</span></div>'+
+ '<p class="annual-relation"><strong>'+reading.star+' ('+reading.theme.name+')</strong> · '+STAR_NOTES[reading.star]+'</p>'+extra+
+ rows.map(([heading,body])=>'<div class="annual-row"><h4>'+heading+'</h4><p>'+body+'</p></div>').join("")+
+ '<div class="annual-action"><strong>🍀 '+(daily?'오늘의':'이달의')+' 작은 실천</strong><p>'+(daily?DAILY_ACTIONS[reading.star]:t.action)+'</p></div>';
+}
+function monthlyCard(saju,annual) {
+ const section=featureSection("monthlySection","🗓️ 나의 월별 운세");
+ const ysel=annual.querySelector("select");
+ section.innerHTML+='<p class="fine-print">신년운세에서 선택한 연도를 따릅니다. 아래에서 월을 선택하세요.</p><div class="month-grid" role="group" aria-label="월 선택">'+Array.from({length:12},(_,i)=>'<button type="button" data-month="'+(i+1)+'" aria-pressed="false">'+(i+1)+'월</button>').join("")+'</div><div class="feature-result" id="monthlyContent" aria-live="polite"></div><p class="fine-print">※ 양력 달의 15일에 해당하는 절기 월주를 이용합니다. 월초 절기 이전은 이전 월주에 속하며, 표기 시각은 한국 표준시 기준 라이브러리 계산값(가까운 분으로 반올림)입니다. 실제 미래를 예측하지 않습니다.</p>';
+ let month=Number(window.todayKorea().slice(5,7));
+ if(Number(ysel.value)!==Number(window.todayKorea().slice(0,4)))month=1;
+ const content=section.querySelector("#monthlyContent");
+ function render(){
+  const year=Number(ysel.value);
+  try {
+   const info=window.fortuneCalendar(year,month,15);
+   const label=year+'년 '+month+'월';
+   const timing='<p class="annual-period"><strong>절기 적용 기간:</strong> '+termNames[month-1]+' '+info.start+' ~ '+info.end+' 전</p>';
+   content.innerHTML=periodReading(saju,info.month,"month",label,timing);
+   for(const b of section.querySelectorAll("[data-month]"))b.setAttribute("aria-pressed",String(Number(b.dataset.month)===month));
+  } catch(e){content.textContent=e.message||"월별 운세를 계산할 수 없습니다.";}
+ }
+ for(const b of section.querySelectorAll("[data-month]"))b.addEventListener("click",()=>{month=Number(b.dataset.month);render()});
+ ysel.addEventListener("change",render);
+ render();return section;
+}
+function dailyCard(saju) {
+ const section=featureSection("dailySection","🌞 오늘의 운세");
+ section.innerHTML+='<div class="feature-controls"><label for="dailyDate">보고 싶은 날짜 (양력)</label><div class="input-row"><input id="dailyDate" type="date" min="1900-01-01" max="2200-12-31"><button type="button" class="minor-button" id="dailyToday">오늘 날짜로</button></div></div><div class="feature-result" id="dailyContent" aria-live="polite"></div><p class="fine-print">※ 한국 표준시의 날짜 기준으로 일진과 일간의 관계를 풀이합니다. 하루의 실제 사건을 예측하는 것이 아닌 참고용 조언입니다.</p>';
+ const date=section.querySelector("#dailyDate"),content=section.querySelector("#dailyContent");
+ function render(){
+  try {
+   if(!date.value)throw new Error("날짜를 선택해 주세요.");
+   const [y,m,d]=date.value.split("-").map(Number);
+   const info=window.fortuneCalendar(y,m,d);
+   content.innerHTML=periodReading(saju,info.day,"day",y+'년 '+m+'월 '+d+'일'+(date.value===window.todayKorea()?" (오늘)":""));
+  } catch(e){content.textContent=e.message||"날짜를 다시 확인해 주세요.";}
+ }
+ date.value=window.todayKorea();
+ date.addEventListener("change",render);
+ section.querySelector("#dailyToday").addEventListener("click",()=>{date.value=window.todayKorea();render()});
+ render();return section;
+}
+// Compatibility deliberately uses a transparent day-stem comparison, not a score or a prediction.
+function compatibilityReading(a,b) {
+ const ae=luckRelation(a.day[0],b.day[0]),be=luckRelation(b.day[0],a.day[0]);
+ const delta=(LUCK_ELEMENTS.indexOf(ae.luckElement)-LUCK_ELEMENTS.indexOf(ae.myElement)+5)%5;
+ const pair=delta===0?
+ ["닮은 점을 이해하며 함께 성장하기","비슷한 기준과 관심사를 공유할 수 있다는 상징입니다.","의견이 같을 것이라 단정하지 말고 각자 원하는 바를 직접 확인해 보세요."]:
+ (delta===1||delta===4)?
+ ["서로에게 힘을 더하는 관계","전통 오행에서 한쪽이 다른 오행을 북돋는 상생 관계에 해당합니다.","도움이 한쪽에만 기울지 않도록 서로의 역할과 쉴 시간을 살펴보세요."]:
+ ["차이를 존중하며 균형 찾기","전통 오행에서 서로 다른 방향을 조절하는 상극 관계입니다. 나쁜 궁합을 뜻하지 않습니다.","서로 다른 방식이 드러날 때 판단하기 전에 이유를 묻고 합의할 수 있는 작은 기준을 정해 보세요."];
+ return {ae,be,pair,delta};
+}
+function compatibilityCard(saju) {
+ const section=featureSection("compatibilitySection","💕 남녀 궁합 · 두 사람의 관계");
+ const hours='<option value="">시간 모름</option>'+Array.from({length:24},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,"0")+'시</option>').join("");
+ const minutes=Array.from({length:60},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,"0")+'분</option>').join("");
+ section.innerHTML+='<p>나의 사주와 상대방의 일간을 비교해 관계의 강점과 대화 방법을 살펴보세요. 두 사람의 성별과 관계 유형은 제한하지 않습니다.</p>'+
+ '<form class="feature-form" id="partnerForm"><label for="partnerCalendar">상대방 양력 / 음력</label><select id="partnerCalendar"><option value="solar">양력</option><option value="lunar">음력</option></select>'+
+ dateFieldsMarkup("partner",true)+
+ '<label for="partnerPlace">상대방 출생 지역</label><select id="partnerPlace"></select>'+
+ '<label for="partnerHour">상대방 출생 시간 (선택)</label><div class="input-row"><select id="partnerHour">'+hours+'</select><select id="partnerMinute" aria-label="상대방 출생 분" disabled>'+minutes+'</select></div>'+
+ '<button type="submit">💕 궁합 알아보기</button></form><div class="feature-result" id="partnerContent" aria-live="polite"></div>'+
+ '<p class="fine-print">※ 일주 중 일간의 오행 관계와 십성만 비교합니다. 사주 전체를 종합한 궁합 감정이 아니며, 실제 성격·사랑·결혼의 성패를 판단할 수 없습니다.</p>';
+ const q=id=>section.querySelector("#"+id);
+ const partnerDates=configureDateFields(section,"partner","partnerCalendar");
+ for(const option of document.getElementById("birthPlace").options)q("partnerPlace").append(option.cloneNode(true));
+ q("partnerPlace").value="";
+ function sync(){q("partnerMinute").disabled=q("partnerHour").value==="";partnerDates.sync();}
+ const form=q("partnerForm"),content=q("partnerContent");
+ form.addEventListener("input",()=>{content.textContent="";sync();});
+ form.addEventListener("change",()=>{content.textContent="";sync();});
+ form.addEventListener("submit",e=>{
+  e.preventDefault();
+  try{
+   const v=id=>q(id).value;
+   const {year:y,month:m,day:d,calendarType:calendar,isLeap}=partnerDates.read();
+   const b=window.calculateSaju(y,m,d,v("partnerHour")===""?null:Number(v("partnerHour")),Number(v("partnerMinute")),calendar,isLeap,null,v("partnerPlace")===""?null:Number(v("partnerPlace")));
+   const {ae,be,pair}=compatibilityReading(saju,b);
+   content.innerHTML='<div class="pair-grid"><div class="pair-tile"><span>나의 일주</span><strong>'+saju.day+'</strong><span>'+koreanPillar(saju.day)+' · '+ae.myElement+'</span></div><div class="pair-tile"><span>상대방 일주</span><strong>'+b.day+'</strong><span>'+koreanPillar(b.day)+' · '+ae.luckElement+'</span></div></div>'+
+   '<div class="annual-hero"><strong>'+pair[0]+'</strong><span>나 → 상대: '+ae.star+' · 상대 → 나: '+be.star+'</span></div>'+
+   '<div class="annual-row"><h4>🌿 오행 관계의 상징</h4><p>'+pair[1]+'</p></div><div class="annual-row"><h4>💛 관계를 위한 작은 실천</h4><p>'+pair[2]+'</p></div>'+
+   '<div class="annual-action"><strong>대화의 시작</strong><p>“요즘 내가 너에게 해 줄 수 있는 가장 작은 도움은 무엇일까?”</p></div>'+
+   (saju.localDateUncertain||b.localDateUncertain?'<p class="fine-print">출생 시간 미상과 지역 보정 때문에 일주가 달라질 가능성이 있습니다. 참고 결과입니다.</p>':'');
+  }catch(err){content.textContent=err.message||"상대방 생년월일을 확인해 주세요.";}
+ });
+ sync();return section;
+}
+function precisionCard(saju) {
+ const section=featureSection("precisionSection","🔎 사주 계산 기준과 정확도");
+ section.innerHTML+='<ul><li><strong>음력:</strong> 1900~2100년의 한국 음력(Dangi) 변환표를 파일에 내장합니다. 접속한 브라우저의 음력 표시 형식에 의존하지 않고 윤달과 달의 길이를 검증합니다. 출생일은 현재 날짜까지만 선택할 수 있습니다.</li><li><strong>연주·월주:</strong> 절기 시각과 한국 표준시를 반영하여 계산합니다.</li><li><strong>일주·시주:</strong> 지역 선택 시 경도에 따른 평균태양시(경도 1도당 4분, 분 단위 반올림)를 적용합니다. 일주는 보정된 날짜의 자정을 기준으로 합니다.</li><li><strong>대운:</strong> 전통적인 순행·역행과 절기 간격에 따른 라이브러리 계산값을 표시합니다. 현재 대운 강조는 연도 단위입니다.</li><li><strong>제한:</strong> 역사적 표준시 변경·서머타임, 균시차, 출생지의 정확한 경도는 반영하지 않습니다. 절기 시각의 1분 이내 또는 날짜·시주 경계에 가까울 경우 다른 방식의 만세력과 차이가 날 수 있습니다. 시간 미상 결과는 정오에 해당하는 잠정 연·월·일주입니다.</li></ul><p class="fine-print">달력 자료 확인: <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2025" target="_blank" rel="noopener noreferrer">한국천문연구원 2025 월력요항</a> · <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027" target="_blank" rel="noopener noreferrer">2027 월력요항</a>. 2025·2027년 월주 경계 절기 총 24개를 비교하여 23개는 분 단위로 일치, 1개는 1분 차이를 확인했습니다. 2024~2026년 음력 월초 37개 및 각 달의 길이를 한국천문연구원 달력자료와 비교했습니다. 2025년 윤6월 1일의 양력 변환도 확인했습니다. 모든 역사적 날짜의 정확성이나 운세 해석의 타당성을 보증하는 것은 아닙니다.</p>';
+ return section;
+}
+function saveCard(saju) {
+ const panel=document.createElement("section");
+ panel.className="action-panel";
+ panel.innerHTML='<h3>📌 내 사주 결과 저장·공유</h3><div class="result-actions"><button type="button" class="primary-action" data-action="save">텍스트 저장</button><button type="button" data-action="print">인쇄 · PDF 저장</button><button type="button" data-action="copy">결과 복사</button><button type="button" data-action="share">간단히 공유</button></div><label><input type="checkbox" id="includeBirth">내 생년월일·계산 시간 포함</label><p class="fine-print">기본값은 직접 입력한 생년월일을 제외합니다. 사주팔자·대운 등 결과 자체도 개인 정보가 될 수 있으니 공유 대상을 확인하세요. 상대방의 입력 날짜는 내보내지 않습니다.</p><p class="action-status" role="status" aria-live="polite"></p>';
+ const status=panel.querySelector(".action-status");
+ const include=panel.querySelector("#includeBirth");
+ include.addEventListener("change",()=>document.querySelector("#result .input-summary")?.classList.toggle("print-birth",include.checked));
+ function snapshot(){
+  const clone=document.getElementById("result").cloneNode(true);
+  clone.removeAttribute("id");
+  clone.querySelectorAll(".action-panel,.result-nav,.feature-form,.feature-controls,.month-grid,select,label,button,input").forEach(n=>n.remove());
+  if(!include.checked)clone.querySelector(".input-summary")?.remove();
+  clone.style.cssText="position:fixed;left:-10000px;top:0;width:600px;white-space:normal;pointer-events:none";
+  clone.setAttribute("aria-hidden","true");
+  document.body.append(clone);
+  const body=clone.innerText.trim();clone.remove();
+  return "복오는아침 | 나의 사주 결과\n\n"+body+"\n\n※ 전통 명리학의 참고용 풀이입니다.\nhttps://hongskyi-ctrl.github.io/bokemoning-saju/";
+ }
+ function brief(){
+  const parts=["복오는아침 | 나의 사주 결과","연주 "+saju.year+" · 월주 "+saju.month+" · 일주 "+saju.day+" · 시주 "+saju.time];
+  if(include.checked)parts.push("양력 환산 생일: "+saju.solarDate+(saju.correctedTime?" · 계산 시간 "+saju.correctedTime:""));
+  for(const id of ["annualContent","monthlyContent","dailyContent","partnerContent"]){
+   const hero=document.getElementById(id)?.querySelector(".annual-hero");
+   if(hero)parts.push(hero.innerText.trim());
+  }
+  return parts.join("\n\n")+"\n\n전통 명리학 참고용 풀이\nhttps://hongskyi-ctrl.github.io/bokemoning-saju/";
+ }
+ async function copy(text){
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch{}
+  const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;left:-9999px;top:0";
+  document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch{}t.remove();return ok;
+ }
+ for(const btn of panel.querySelectorAll("[data-action]"))btn.addEventListener("click",async()=>{
+  status.textContent="";
+  try{
+   switch(btn.dataset.action){
+    case "save":{
+     const url=URL.createObjectURL(new Blob(["\uFEFF"+snapshot()],{type:"text/plain;charset=utf-8"}));
+     const a=document.createElement("a");a.href=url;a.download="복오는아침_나의사주결과.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+     status.textContent="텍스트 파일 다운로드를 시작했습니다.";break;
+    }
+    case "print":window.print();break;
+    case "copy":status.textContent=await copy(snapshot())?"결과를 복사했습니다. 원하는 곳에 붙여넣으세요.":"복사할 수 없습니다. 텍스트 저장을 이용해 주세요.";break;
+    case "share":{
+     const content=brief();
+     if(navigator.share){try{await navigator.share({title:"복오는아침 | 나의 사주",text:content});status.textContent="공유 요청을 완료했습니다.";break;}catch(e){if(e.name==="AbortError"){status.textContent="공유를 취소했습니다.";break;}}}
+     status.textContent=await copy(content)?"공유용 요약을 복사했습니다. 원하는 앱에 붙여넣으세요.":"공유할 수 없습니다. 텍스트 저장을 이용해 주세요.";break;
+    }
+   }
+  }catch(e){status.textContent="이 브라우저에서 작업을 완료하지 못했습니다. 텍스트 저장 또는 인쇄를 이용해 주세요.";}
+ });
+ return panel;
+}
+
 // 세운: 입춘을 기준으로 해당 연도의 간지, 일간과 천간·지지의 기본 오행 관계를 풀이합니다.
 const ANNUAL_STEMS = "甲乙丙丁戊己庚辛壬癸";
 const ANNUAL_BRANCHES = "子丑寅卯辰巳午未申酉戌亥";
@@ -435,16 +734,11 @@ function annualCard(saju) {
       document.getElementById("elementChart").innerHTML="";
       try {
         const value=id=>document.getElementById(id).value;
-        const calendarType=value("calendarType");
-        const date=calendarType==="lunar"
-          ? [value("lunarYear"),value("lunarMonth"),value("lunarDay")]
-          : value("birthDate").split("-");
-        if(date.length!==3 || date.some(x=>!x)) throw new Error("생년월일을 먼저 입력해 주세요.");
-        const [year,month,day]=date.map(Number);
+        const {year,month,day,calendarType,isLeap}=window.birthDates.read();
         const hour=value("birthHour")===""?null:Number(value("birthHour"));
         const gender=value("birthGender")===""?null:Number(value("birthGender"));
         const longitude=value("birthPlace")===""?null:Number(value("birthPlace"));
-        const saju=window.calculateSaju(year,month,day,hour,Number(value("birthMinute")),calendarType,value("leapMonth")==="true",gender,longitude);
+        const saju=window.calculateSaju(year,month,day,hour,Number(value("birthMinute")),calendarType,isLeap,gender,longitude);
 const elements = window.countElements(saju);
 const chart = document.getElementById("elementChart");
 chart.innerHTML = "";
@@ -1312,15 +1606,22 @@ daYunHTML +
     const output=result.firstElementChild;
     const summary=document.createElement("div");
     summary.className="input-summary";
-    summary.textContent="양력 환산 생일: "+saju.solarDate+(saju.correctedTime?" · 계산 시간: "+saju.correctedTime+(saju.correctionMinutes?" ("+saju.correctionMinutes+"분 지역 보정)":" (표준시)"):" · 출생 시간 미상")+(saju.timeUncertain?" · 절기 경계일: 시간 미상으로 연주·월주는 정오 기준의 잠정 결과입니다.":"");
+    summary.textContent="양력 환산 생일: "+saju.solarDate+(saju.correctedTime?" · 계산 시간: "+saju.correctedTime+(saju.correctionMinutes?" ("+saju.correctionMinutes+"분 지역 보정)":" (표준시)"):" · 출생 시간 미상")+(saju.localDateUncertain?" · 지역 보정에 따른 일주 경계는 확인할 수 없습니다.":"")+(saju.timeUncertain?" · 절기 경계일: 시간 미상으로 연주·월주는 정오 기준의 잠정 결과입니다.":"");
     output.prepend(summary);
     const annual=annualCard(saju);
     annual.id="annualSection";
     output.querySelector(".result-section").after(annual);
+    const monthly=monthlyCard(saju,annual);
+    const daily=dailyCard(saju);
+    const compatibility=compatibilityCard(saju);
+    annual.after(monthly,daily,compatibility);
+    output.append(precisionCard(saju));
+    const actions=saveCard(saju);
+    summary.after(actions);
     const nav=document.createElement("div");
     nav.className="result-nav";
-    nav.innerHTML='<a href="#annualSection">신년운세</a><a href="#daYunSection">10년 대운</a><a href="#chartSection">오행 그래프</a>';
-    summary.after(nav);
+    nav.innerHTML='<a href="#annualSection">신년운세</a><a href="#monthlySection">월별 운세</a><a href="#dailySection">오늘의 운세</a><a href="#compatibilitySection">남녀 궁합</a><a href="#daYunSection">10년 대운</a><a href="#chartSection">오행 그래프</a><a href="#precisionSection">계산 기준</a>';
+    actions.after(nav);
     chartSection.hidden=false;
     result.focus({preventScroll:true});
     result.scrollIntoView({behavior:"smooth",block:"start"});
@@ -13097,22 +13398,38 @@ daYunHTML +
         return {...shift({year,month,day,hour,minute},correctionMinutes),correctionMinutes};
       }
       function todayKorea() {
-        return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+        const kst = dateParts(new Date(Date.now()+9*3600000));
+        return dateString(kst.year,kst.month,kst.day);
       }
-      
-      // Korean lunisolar calendar (browser's ICU Dangi calendar); do not silently substitute Chinese lunar dates.
-      function lunarToSolar(year,month,day,isLeap) {
-        const fmt = new Intl.DateTimeFormat("ko-KR-u-ca-dangi",{timeZone:"UTC",year:"numeric",month:"numeric",day:"numeric"});
-        if (fmt.resolvedOptions().calendar !== "dangi") throw new Error("이 브라우저는 한국 음력 변환을 지원하지 않습니다. 양력으로 변환해 입력해 주세요.");
-        const limit = Date.UTC(year+1,2,1);
-        for(let ms=Date.UTC(year,0,1); ms<limit; ms+=86400000) {
-          const fields = Object.fromEntries(fmt.formatToParts(ms+43200000).map(p=>[p.type,p.value]));
-          if(Number(fields.relatedYear ?? fields.year) === year && Number(fields.month.replace(/\D/g,"")) === month &&
-             fields.month.includes("윤") === isLeap && Number(fields.day) === day) return dateParts(new Date(ms));
-        }
-        throw new Error("존재하지 않는 음력 날짜 또는 윤달입니다. 평달·윤달과 날짜를 확인해 주세요.");
+
+      // Precomputed Korean Dangi calendar, generated from ICU at build time.
+      // Each year entry: days after Gregorian Jan 1, lunar leap month (0 if none),
+      // bitmask of 30-day lunar months in chronological order. No device ICU required.
+      const KOREAN_LUNAR_TABLE = [[30,8,5842],[49,0,1874],[38,0,3749],[28,5,5706],[46,0,1611],[34,0,2715],[24,4,5462],[43,0,1386],[32,0,2905],[21,2,5970],[40,0,1874],[29,6,6949],[48,0,2853],[36,0,2635],[25,5,4763],[44,0,2733],[34,0,1386],[22,2,2921],[41,0,2985],[31,7,6994],[50,0,3474],[38,0,3365],[27,5,6733],[46,0,2390],[35,0,693],[23,4,5549],[43,0,1748],[32,0,3497],[22,2,7570],[40,0,3730],[29,6,3366],[47,0,1319],[36,0,2647],[25,5,4790],[44,0,2778],[34,0,1748],[23,3,3753],[41,0,1865],[30,7,5779],[49,0,2707],[38,0,1323],[26,6,2651],[45,0,2413],[35,0,2922],[25,4,6996],[43,0,2980],[32,0,2889],[21,2,6803],[40,0,2709],[28,7,5419],[47,0,1325],[36,0,2733],[26,5,5482],[44,0,3506],[34,0,3492],[23,3,7497],[42,0,3402],[30,8,6805],[49,0,2710],[38,0,1366],[27,6,2741],[45,0,2773],[35,0,1746],[24,4,3749],[43,0,3749],[32,0,3658],[21,3,3222],[39,0,2715],[29,7,5462],[47,0,1386],[36,0,2905],[26,5,5970],[45,0,1874],[33,0,1829],[22,4,5707],[41,0,2635],[30,8,4779],[48,0,685],[37,0,1387],[27,6,2921],[46,0,3497],[35,0,3474],[24,4,6949],[43,0,3365],[32,10,6733],[50,0,2646],[39,0,694],[28,6,5549],[48,0,1748],[36,0,3497],[26,5,7570],[45,0,3730],[34,0,3366],[22,3,2646],[40,0,2647],[30,8,4790],[49,0,2906],[38,0,1748],[27,5,3785],[46,0,1865],[35,0,1683],[23,4,5415],[42,0,1323],[31,0,2651],[21,2,5466],[39,0,874],[28,7,6997],[48,0,2980],[37,0,2889],[25,5,6803],[44,0,2709],[33,0,1325],[22,3,2653],[40,0,2733],[30,9,5546],[49,0,1490],[38,0,3493],[27,5,7497],[46,0,3402],[35,0,2709],[24,4,5421],[42,0,1366],[31,0,2741],[21,2,5546],[40,0,1746],[28,6,3749],[47,0,3749],[37,0,3658],[26,5,3222],[43,0,3227],[33,0,1370],[22,3,2773],[41,0,2921],[30,11,5970],[49,0,1874],[38,0,2853],[27,6,5707],[45,0,2635],[34,0,1195],[23,5,1371],[42,0,1389],[31,0,2921],[21,2,6994],[40,0,3474],[29,7,7461],[47,0,3365],[36,0,2637],[25,5,5293],[44,0,694],[32,0,1461],[22,3,3497],[41,0,3529],[31,8,7570],[49,0,3730],[38,0,3366],[27,6,2646],[45,0,2647],[34,0,1238],[23,4,1717],[42,0,1749],[32,0,3785],[21,3,3730],[39,0,1683],[28,7,5419],[47,0,1323],[35,0,2651],[25,5,5466],[44,0,1386],[33,0,2901],[22,4,5961],[41,0,2889],[30,8,6803],[49,0,2709],[37,0,1325],[26,6,2733],[45,0,2741],[35,0,1450],[23,4,2981],[42,0,3493],[32,0,3402],[21,3,6805],[39,0,3221],[28,7,5422],[47,0,1366],[36,0,2741],[25,5,5554],[44,0,1746],[33,0,3749],[23,4,7754],[41,0,1610],[29,8,3223],[48,0,3243],[38,0,1370],[26,6,2773],[45,0,2921],[35,0,1874],[24,4,3749],[42,0,2853],[31,0,1611],[20,3,5271],[39,0,1195]];
+      function lunarMonthDays(year,month,isLeap=false) {
+        if(!Number.isInteger(year)||!Number.isInteger(month)||month<1||month>12)return 0;
+        const row=KOREAN_LUNAR_TABLE[year-1900];
+        if(!row||isLeap&&row[1]!==month)return 0;
+        const i=month-1+(row[1]&&month>row[1]?1:0)+(isLeap?1:0);
+        return 29+((row[2]>>i)&1);
       }
-      
+      function lunarToSolar(year,month,day,isLeap=false) {
+        const row=KOREAN_LUNAR_TABLE[year-1900];
+        if(!row)throw new Error("음력은 1900년부터 2100년까지 지원합니다.");
+        const days=lunarMonthDays(year,month,isLeap);
+        if(days===0)throw new Error("선택한 연도와 월에는 윤달이 없습니다. 평달을 선택해 주세요.");
+        if(!Number.isInteger(day)||day<1||day>days)throw new Error("선택한 음력 달은 "+days+"일까지입니다. 날짜를 확인해 주세요.");
+        const idx=month-1+(row[1]&&month>row[1]?1:0)+(isLeap?1:0);
+        let offset=row[0]+day-1;
+        for(let i=0;i<idx;i++)offset+=29+((row[2]>>i)&1);
+        return dateParts(new Date(Date.UTC(year,0,1)+offset*86400000));
+      }
+      window.lunarMonthDays=lunarMonthDays;
+      window.convertKoreanLunar=(year,month,day,isLeap=false)=>{
+        const converted=lunarToSolar(year,month,day,isLeap);
+        return dateString(converted.year,converted.month,converted.day);
+      };
+
       function calculateSaju(year,month,day,hour,minute=0,calendarType="solar",isLeap=false,gender=null,longitude=null) {
         const maxYear = Number(todayKorea().slice(0,4));
         if (![year, month, day].every(Number.isInteger) || year<1900 || year>maxYear || month<1 || month>12 || day<1 || day>31) throw new Error("1900년부터 현재까지의 올바른 생년월일을 입력해 주세요.");
@@ -13159,7 +13476,8 @@ daYunHTML +
           year:termChar.getYear(),month:termChar.getMonth(),day:localChar.getDay(),
           time:hour===null?"출생 시간 미상":localChar.getTime(),daYun,solarDate,
           correctedTime:hour===null?null:dateString(local.year,local.month,local.day)+" "+pad(local.hour)+":"+pad(local.minute),
-          correctionMinutes:local.correctionMinutes,timeUncertain
+          correctionMinutes:local.correctionMinutes,timeUncertain,
+          localDateUncertain:hour===null && longitude!=null && Math.round((longitude-135)*4)!==0
         };
       }
       function yearGanZhi(year) {
@@ -13170,6 +13488,21 @@ daYunHTML +
       window.correctBirthTime=correctBirthTime;
       window.yearGanZhi=yearGanZhi;
       window.todayKorea=todayKorea;
+      // Forecast calendar: exact solar-term month, ordinary Korean civil date day pillar.
+      function fortuneCalendar(y,m,d=15) {
+        if (![y,m,d].every(Number.isInteger) || y<1900 || y>2200 || m<1 || m>12 || d<1 || d>31) throw new Error("올바른 양력 날짜를 선택해 주세요.");
+        const date=dateParts(civil(y,m,d,12));
+        if(date.year!==y || date.month!==m || date.day!==d) throw new Error("존재하지 않는 양력 날짜입니다.");
+        const lunar=fromDate(shift(date,-60)).getLunar();
+        const ec=lunar.getEightChar();
+        const fmtTerm=term=>{
+          const so=term.getSolar();
+          const kst=shift({year:so.getYear(),month:so.getMonth(),day:so.getDay(),hour:so.getHour(),minute:so.getMinute()},60+(so.getSecond()>=30?1:0));
+          return dateString(kst.year,kst.month,kst.day)+" "+pad(kst.hour)+":"+pad(kst.minute);
+        };
+        return {year:ec.getYear(),month:ec.getMonth(),day:fromDate(date).getLunar().getEightChar().getDay(),start:fmtTerm(lunar.getPrevJie(false)),end:fmtTerm(lunar.getNextJie(false))};
+      }
+      window.fortuneCalendar=fortuneCalendar;
     }
   });
   require_saju_browser();
@@ -13325,25 +13658,17 @@ window.healthDescriptions = healthDescriptions;
       const fill=(id,start,end,unit)=>{
         for(let i=start;i<=end;i++){const option=document.createElement("option");option.value=i;option.textContent=String(i).padStart(2,"0")+unit;el(id).append(option);}
       };
-      fill("lunarMonth",1,12,"월");fill("lunarDay",1,30,"일");fill("birthMinute",0,59,"분");
-      const today=window.todayKorea();
-      el("birthDate").max=today;el("lunarYear").max=today.slice(0,4);
-      function syncCalendar(){
-        const lunar=el("calendarType").value==="lunar";
-        el("solarFields").hidden=lunar;el("lunarFields").hidden=!lunar;
-        el("birthDate").disabled=lunar;el("birthDate").required=!lunar;
-        for(const id of ["lunarYear","lunarMonth","lunarDay","leapMonth"]) el(id).disabled=!lunar;
-        el("lunarYear").required=lunar;
-      }
+      fill("birthMinute",0,59,"분");
+      el("birthDateFields").innerHTML=dateFieldsMarkup("birth");
+      window.birthDates=configureDateFields(document,"birth","calendarType");
       function syncTime(){el("birthMinute").disabled=el("birthHour").value==="";}
       function clearResult(){el("result").hidden=true;el("chartSection").hidden=true;}
-      el("calendarType").addEventListener("change",syncCalendar);
       el("birthHour").addEventListener("change",syncTime);
       el("birthForm").addEventListener("input",clearResult);
       el("birthForm").addEventListener("change",clearResult);
       el("birthForm").addEventListener("submit",e=>{e.preventDefault();testInput();});
-      syncCalendar();syncTime();
+      syncTime();
     })();
-  </script>
+</script>
 </body>
 </html>
