@@ -377,6 +377,21 @@ body {font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;fon
  .date-fields {grid-template-columns:1.3fr 1fr 1fr;gap:5px}
  .card .date-fields input,.card .date-fields select {padding:7px 5px;font-size:16px}
 }
+
+/* Sharing tools: available before calculation, in normal and in-app browsers. */
+.site-share-panel {max-width:520px;margin:12px auto 4px;text-align:left}
+.site-share-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card .site-share-actions button {margin:0;min-height:44px;line-height:1.4;font-family:inherit;font-size:14px;font-weight:700;border:1px solid #d8bd89;border-radius:10px;background:#fffaf0;color:#785723;padding:10px 8px;overflow-wrap:anywhere;cursor:pointer}
+.site-share-status {margin:6px 0 0;color:#74501d;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.site-share-status:empty {display:none}
+.mobile-save-note {background:#fff1d4;border:1px solid #e9cb98;border-radius:9px;padding:12px;margin:10px 0 12px;color:#684a20;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.mobile-save-note strong {display:block;margin-bottom:3px;font-size:13px;color:#684a20}
+.card .mobile-save-note button {display:block;width:100%;margin:7px 0 0;padding:9px 10px;min-height:44px;border:1px solid #c6a06b;border-radius:8px;background:#fffdf8;color:#76521f;font:inherit;font-weight:700;cursor:pointer}
+.manual-copy {margin-top:8px;padding:8px;border:1px solid #d8bd89;border-radius:9px;background:#fffaf0}
+.manual-copy label {display:block;color:#684a20;font-size:13px;font-weight:700;margin-bottom:5px}
+.card .manual-copy textarea {box-sizing:border-box;width:100%;padding:8px;border:1px solid #d8bd89;border-radius:6px;background:#fff;color:#44382c;font:inherit;font-size:16px;resize:vertical;overflow-wrap:anywhere}
+@media(max-width:350px){.site-share-actions{grid-template-columns:1fr}}
+@media print{#siteSharePanel{display:none!important}}
   </style>
 </head>
 <body>
@@ -385,6 +400,17 @@ body {font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;fon
     <h2>나의 사주, 나의 운명을 읽다</h2>
     <p>사주팔자부터 신년운세, 월별 운세, 오늘의 운세, 궁합까지 무료로 만나보세요.</p>
 
+    <section id="siteSharePanel" class="site-share-panel" aria-label="홈페이지 공유">
+      <div class="site-share-actions">
+        <button type="button" id="copySiteAddress">🔗 홈페이지 주소 복사</button>
+        <button type="button" id="recommendSite" title="추천 문구와 홈페이지 주소를 복사합니다">💛 친구에게 추천하기</button>
+      </div>
+      <p id="siteShareStatus" class="site-share-status" role="status" aria-live="polite"></p>
+      <div id="siteShareManual" class="manual-copy" hidden>
+        <label for="siteShareText">아래 내용을 길게 눌러 복사하세요.</label>
+        <textarea id="siteShareText" rows="3" readonly aria-label="복사할 홈페이지 주소 또는 추천 문구"></textarea>
+      </div>
+    </section>
     <form class="form-stack" id="birthForm">
       <label for="calendarType">① 양력 / 음력</label>
       <select id="calendarType"><option value="solar">양력</option><option value="lunar">음력</option></select>
@@ -437,7 +463,7 @@ body {font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;fon
 </select>
       <p class="fine-print">전통적인 대운의 순행·역행 계산에 사용됩니다. 성별·시간을 모르면 대운은 표시되지 않습니다.</p>
       <button type="submit" id="calculateButton">☀️ 무료 사주·운세 보기</button>
-      <p class="fine-print">회원가입 없이 이용할 수 있으며, 출생 정보는 웹브라우저 안에서만 계산합니다. 사주는 전통적 상징에 따른 참고용 풀이입니다.</p><p class="version-label">2027 통합 업데이트 · 음력·모바일 호환 개선</p>
+      <p class="fine-print">회원가입 없이 이용할 수 있으며, 출생 정보는 웹브라우저 안에서만 계산합니다. 사주는 전통적 상징에 따른 참고용 풀이입니다.</p><p class="version-label">2027 통합 업데이트 · 음력·공유 안정화</p>
     </form>
     <div id="result" role="region" aria-label="사주풀이 결과" tabindex="-1" hidden style="white-space: pre-line; line-height: 1.9; background-color: #fff8ec; padding: 20px; border-radius: 15px; margin-top: 25px;"></div>
    <div id="chartSection" hidden><h3 style="text-align:center; margin-top:25px; color:#8b642e; font-size:20px;">🌈 오행 균형 그래프</h3><div id="elementChart"></div></div>
@@ -614,12 +640,44 @@ function precisionCard(saju) {
  section.innerHTML+='<ul><li><strong>음력:</strong> 1900~2100년의 한국 음력(Dangi) 변환표를 파일에 내장합니다. 접속한 브라우저의 음력 표시 형식에 의존하지 않고 윤달과 달의 길이를 검증합니다. 출생일은 현재 날짜까지만 선택할 수 있습니다.</li><li><strong>연주·월주:</strong> 절기 시각과 한국 표준시를 반영하여 계산합니다.</li><li><strong>일주·시주:</strong> 지역 선택 시 경도에 따른 평균태양시(경도 1도당 4분, 분 단위 반올림)를 적용합니다. 일주는 보정된 날짜의 자정을 기준으로 합니다.</li><li><strong>대운:</strong> 전통적인 순행·역행과 절기 간격에 따른 라이브러리 계산값을 표시합니다. 현재 대운 강조는 연도 단위입니다.</li><li><strong>제한:</strong> 역사적 표준시 변경·서머타임, 균시차, 출생지의 정확한 경도는 반영하지 않습니다. 절기 시각의 1분 이내 또는 날짜·시주 경계에 가까울 경우 다른 방식의 만세력과 차이가 날 수 있습니다. 시간 미상 결과는 정오에 해당하는 잠정 연·월·일주입니다.</li></ul><p class="fine-print">달력 자료 확인: <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2025" target="_blank" rel="noopener noreferrer">한국천문연구원 2025 월력요항</a> · <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027" target="_blank" rel="noopener noreferrer">2027 월력요항</a>. 2025·2027년 월주 경계 절기 총 24개를 비교하여 23개는 분 단위로 일치, 1개는 1분 차이를 확인했습니다. 2024~2026년 음력 월초 37개 및 각 달의 길이를 한국천문연구원 달력자료와 비교했습니다. 2025년 윤6월 1일의 양력 변환도 확인했습니다. 모든 역사적 날짜의 정확성이나 운세 해석의 타당성을 보증하는 것은 아닙니다.</p>';
  return section;
 }
+const PUBLIC_SITE_URL="https://hongskyi-ctrl.github.io/bokemoning-saju/";
+const SITE_RECOMMENDATION="☀️ 복오는아침 무료 사주풀이·신년운세\n회원가입 없이 사주, 월별 운세, 오늘의 운세와 궁합을 알아보세요.";
+async function copyPageText(text) {
+ try {
+  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}
+ } catch(e){}
+ const field=document.createElement("textarea");
+ field.value=text;field.setAttribute("readonly","");
+ field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px;";
+ document.body.append(field);
+ let ok=false;
+ try {field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);ok=!!document.execCommand("copy");} catch(e){}
+ field.remove();return ok;
+}
+function revealManualCopy(wrapper,field,text){
+ field.value=text;wrapper.hidden=false;
+}
+function initSiteSharing(){
+ const el=id=>document.getElementById(id);
+ const status=el("siteShareStatus"),manual=el("siteShareManual"),field=el("siteShareText");
+ async function fallbackCopy(content,success){
+  manual.hidden=true;field.value="";
+  if(await copyPageText(content)){status.textContent=success;return;}
+  revealManualCopy(manual,field,content);status.textContent="자동 복사가 제한되어 있습니다. 아래 내용을 길게 눌러 복사해 주세요.";
+ }
+ el("copySiteAddress").addEventListener("click",async()=>{await fallbackCopy(PUBLIC_SITE_URL,"홈페이지 주소를 복사했습니다. 원하는 곳에 붙여넣으세요.");});
+ el("recommendSite").addEventListener("click",async()=>{
+  status.textContent="";
+  await fallbackCopy(SITE_RECOMMENDATION+"\n"+PUBLIC_SITE_URL,"추천 문구와 홈페이지 주소를 복사했습니다. 카카오톡, 문자 등 원하는 앱에 붙여넣으세요.");
+ });
+}
 function saveCard(saju) {
  const panel=document.createElement("section");
  panel.className="action-panel";
- panel.innerHTML='<h3>📌 내 사주 결과 저장·공유</h3><div class="result-actions"><button type="button" class="primary-action" data-action="save">텍스트 저장</button><button type="button" data-action="print">인쇄 · PDF 저장</button><button type="button" data-action="copy">결과 복사</button><button type="button" data-action="share">간단히 공유</button></div><label><input type="checkbox" id="includeBirth">내 생년월일·계산 시간 포함</label><p class="fine-print">기본값은 직접 입력한 생년월일을 제외합니다. 사주팔자·대운 등 결과 자체도 개인 정보가 될 수 있으니 공유 대상을 확인하세요. 상대방의 입력 날짜는 내보내지 않습니다.</p><p class="action-status" role="status" aria-live="polite"></p>';
+ panel.innerHTML='<h3>📌 내 사주 결과 저장·공유</h3><div class="result-actions"><button type="button" class="primary-action" data-action="save">텍스트 저장</button><button type="button" data-action="print">인쇄 · PDF 저장</button><button type="button" data-action="copy">결과 복사</button><button type="button" data-action="share">공유용 요약 복사</button></div><div class="mobile-save-note"><strong>📱 모바일 저장·인쇄 안내</strong>인스타그램 등 앱 안에서 저장·인쇄·복사가 되지 않으면 Chrome 또는 Safari에서 홈페이지를 열어 주세요. 주소를 복사한 후 외부 브라우저에 붙여넣으면 됩니다. 외부 브라우저에서는 생년월일을 다시 입력해 주세요.<button type="button" data-action="copy-site">🔗 홈페이지 주소 복사</button></div><label><input type="checkbox" id="includeBirth">내 생년월일·계산 시간 포함</label><p class="fine-print">기본값은 직접 입력한 생년월일을 제외합니다. 사주팔자·대운 등 결과 자체도 개인 정보가 될 수 있으니 공유 대상을 확인하세요. 상대방의 입력 날짜는 내보내지 않습니다.</p><p class="action-status" role="status" aria-live="polite"></p><div class="manual-copy result-manual-copy" hidden><label for="resultManualText">아래 내용을 길게 눌러 직접 복사하세요.</label><textarea id="resultManualText" rows="5" readonly></textarea></div>';
  const status=panel.querySelector(".action-status");
  const include=panel.querySelector("#includeBirth");
+ const manual=panel.querySelector(".result-manual-copy"),manualText=panel.querySelector("#resultManualText");
  include.addEventListener("change",()=>document.querySelector("#result .input-summary")?.classList.toggle("print-birth",include.checked));
  function snapshot(){
   const clone=document.getElementById("result").cloneNode(true);
@@ -641,26 +699,26 @@ function saveCard(saju) {
   }
   return parts.join("\n\n")+"\n\n전통 명리학 참고용 풀이\nhttps://hongskyi-ctrl.github.io/bokemoning-saju/";
  }
- async function copy(text){
-  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch{}
-  const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;left:-9999px;top:0";
-  document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch{}t.remove();return ok;
+ async function copyResultText(content,success){
+  if(await copyPageText(content)){status.textContent=success;return;}
+  revealManualCopy(manual,manualText,content);
+  status.textContent="자동 복사가 제한되어 있습니다. 아래 내용을 길게 눌러 복사해 주세요.";
  }
  for(const btn of panel.querySelectorAll("[data-action]"))btn.addEventListener("click",async()=>{
-  status.textContent="";
+  status.textContent="";manual.hidden=true;manualText.value="";
   try{
    switch(btn.dataset.action){
     case "save":{
      const url=URL.createObjectURL(new Blob(["\uFEFF"+snapshot()],{type:"text/plain;charset=utf-8"}));
      const a=document.createElement("a");a.href=url;a.download="복오는아침_나의사주결과.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
-     status.textContent="텍스트 파일 다운로드를 시작했습니다.";break;
+     status.textContent="텍스트 파일 다운로드를 요청했습니다. 다운로드 폴더를 확인해 주세요. 파일이 없다면 Chrome 또는 Safari에서 다시 시도해 주세요.";break;
     }
-    case "print":window.print();break;
-    case "copy":status.textContent=await copy(snapshot())?"결과를 복사했습니다. 원하는 곳에 붙여넣으세요.":"복사할 수 없습니다. 텍스트 저장을 이용해 주세요.";break;
+    case "print":status.textContent="인쇄 화면이 열리지 않으면 Chrome 또는 Safari에서 다시 시도해 주세요.";window.print();break;
+    case "copy":await copyResultText(snapshot(),"결과를 복사했습니다. 원하는 곳에 붙여넣으세요.");break;
+    case "copy-site":await copyResultText(PUBLIC_SITE_URL,"홈페이지 주소를 복사했습니다. Chrome 또는 Safari 주소창에 붙여넣으세요.");break;
     case "share":{
      const content=brief();
-     if(navigator.share){try{await navigator.share({title:"복오는아침 | 나의 사주",text:content});status.textContent="공유 요청을 완료했습니다.";break;}catch(e){if(e.name==="AbortError"){status.textContent="공유를 취소했습니다.";break;}}}
-     status.textContent=await copy(content)?"공유용 요약을 복사했습니다. 원하는 앱에 붙여넣으세요.":"공유할 수 없습니다. 텍스트 저장을 이용해 주세요.";break;
+     await copyResultText(content,"공유용 요약을 복사했습니다. 카카오톡, 문자 등 원하는 앱에 붙여넣으세요.");break;
     }
    }
   }catch(e){status.textContent="이 브라우저에서 작업을 완료하지 못했습니다. 텍스트 저장 또는 인쇄를 이용해 주세요.";}
@@ -13661,6 +13719,7 @@ window.healthDescriptions = healthDescriptions;
       fill("birthMinute",0,59,"분");
       el("birthDateFields").innerHTML=dateFieldsMarkup("birth");
       window.birthDates=configureDateFields(document,"birth","calendarType");
+      initSiteSharing();
       function syncTime(){el("birthMinute").disabled=el("birthHour").value==="";}
       function clearResult(){el("result").hidden=true;el("chartSection").hidden=true;}
       el("birthHour").addEventListener("change",syncTime);
